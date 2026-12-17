@@ -453,6 +453,66 @@ namespace ESportskiCentar.Controllers
 
             return View(popust);
         }
+        // REFAKTORING: Zamjena magičnih brojeva imenovanim konstantama
+        private const double BAZNA_CIJENA_REFACTOR = 50.0;
+        private const double MIN_PROCENAT = 0;
+        private const double MAX_PROCENAT = 100;
+        private const double DIJELITELJ_SA_STO = 100.0;
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> EditRefactored(int id, [Bind("id,potrebanBrojRezervacija,procenat")] Popust popust)
+        {
+            if (id != popust.id)
+                return NotFound();
+            // REFAKTORING: Izdvojiti metodu
+            ValidirajPopust(popust);
+            // REFAKTORING: Napustiti  metodu čim je poznat rezultat umjesto dodjeljivanja povratne vrijednosti
+            // unutar ugniježđenih if-then-else iskaza
+            if (!ModelState.IsValid)
+            {
+                // REFAKTORING: Izdvojiti metodu
+                TempData["Greska"] = FormatirajGreske();
+                return View(popust);
+            }
+            try
+            {
+                // REFAKTORING: Izdvojiti metodu
+                TempData["ProsjecnaUsteda"] = IzracunajProsjecnuUstedu(popust.procenat);
+                _context.Update(popust);
+                await _context.SaveChangesAsync();
+                return RedirectToAction(nameof(Index));
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                if (!PopustExists(popust.id))
+                    return NotFound();
+                throw;
+            }
+        }
+        // REFAKTORING je radjen ne gledajuci da li model vec posjeduje validaciju (validacije su dodane kako bi se povecala kompleksnost metode)
+        // pa nisam izbacivao ovu validaciju kod refaktoringa
+        private void ValidirajPopust(Popust popust)
+        {
+            if (popust.procenat <= MIN_PROCENAT || popust.procenat > MAX_PROCENAT)
+                ModelState.AddModelError("procenat", "Procenat mora biti između 1 i 100.");
+
+            if (popust.potrebanBrojRezervacija <= 0)
+                ModelState.AddModelError("potrebanBrojRezervacija", "Broj rezervacija mora biti veći od nule.");
+        }
+        private double IzracunajProsjecnuUstedu(double procenat)
+        {
+            return Math.Round(BAZNA_CIJENA_REFACTOR * (procenat / DIJELITELJ_SA_STO), 2);
+        }
+        // REFAKTORING: Zamijeniti kompleksni algoritam jednostavnim
+        private string FormatirajGreske()
+        {
+            var greske = ModelState
+                .Where(e => e.Value.Errors.Count > 0)
+                .SelectMany(e => e.Value.Errors.Select(err => $"{e.Key}: {err.ErrorMessage}"));
+
+            return string.Join(" | ", greske);
+        }
         // POST: Popust/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
