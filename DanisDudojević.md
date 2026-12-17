@@ -102,17 +102,18 @@ Originalna metoda imala je ciklomatsku kompleksnost manju od 7 i nije sadržaval
 
 ### 3.1. Pregled primijenjenih tehnika i rezultata mjerenja
 
-| Faza / Tehnika tuninga          | Git Commit Hash | Opis izmjene (1 rečenica) | Vrijeme izvršavanja ($\mu s$ / $ms$) | Alocirana memorija (B / KB) | McCabe ($V(G)$) | Indeks održavanja (MI) |
-| :------------------------------ | :-------------: | :------------------------ | :----------------------------------: | :-------------------------: | :-------------: | :--------------------: |
-| **0. Baseline (prije tuninga)** |   `[5b7af6b]`   | Početno stanje metode     |             `[4.258 µs]`             |         `[3.47 KB]`         |     `[12]`      |         `[47]`         |
-| **1. [Naziv tehnike 1]**        |    `[hash]`     | `[šta je urađeno]`        |             `[vrijeme]`              |        `[memorija]`         |    `[broj]`     |        `[broj]`        |
-| **2. [Naziv tehnike 2]**        |    `[hash]`     | `[šta je urađeno]`        |             `[vrijeme]`              |        `[memorija]`         |    `[broj]`     |        `[broj]`        |
-| **3. [Naziv tehnike 3]**        |    `[hash]`     | `[šta je urađeno]`        |             `[vrijeme]`              |        `[memorija]`         |    `[broj]`     |        `[broj]`        |
+| Faza / Tehnika tuninga                                 | Git Commit Hash | Opis izmjene (1 rečenica)                                                                                           | Vrijeme izvršavanja ($\mu s$ / $ms$) | Alocirana memorija (B / KB) | McCabe ($V(G)$) | Indeks održavanja (MI) |
+| :----------------------------------------------------- | :-------------: | :------------------------------------------------------------------------------------------------------------------ | :----------------------------------: | :-------------------------: | :-------------: | :--------------------: |
+| **0. Baseline (prije tuninga)**                        |    `5b7af6b`    | Početno stanje metode                                                                                               |              `2.545 μs`              |          `3.47 KB`          |      `12`       |          `47`          |
+| **1. StringBuilder**                                   |    `7824355`    | Zamijenjena konkatenacija stringova (+=) u else grani sa StringBuilder.                                             |              `2.400 μs`              |          `3.47 KB`          |      `11`       |          `47`          |
+| **2. Minimiziranje rada unutar petlje**                |    `0873974`    | Konstantni izraz baznaCijena \* (popust.procenat / 100.0) izvučen izvan for petlje u varijablu ustedaPoRezervaciji. |              `2.265 μs`              |          `3.47 KB`          |      `11`       |          `46`          |
+| **3. Inicijalizacija za vrijeme kompilacije**          |    `6508463`    | Lokalna varijabla baznaCijena zamijenjena konstantom na nivou klase (private const double BAZNA_CIJENA = 50.0).     |              `2.402 μs`              |          `3.47 KB`          |      `11`       |          `47`          |
+| **4. Redukcija jačine operacija (eliminacija petlje)** |    `a74649f`    | Uklonjena for petlja i naknadno dijeljenje te zamijenjeni direktnim matematičkim izrazom.                           |              `2.309 μs`              |          `3.47 KB`          |      `10`       |          `48`          |
 
 ### 3.2. Diskusija (Performanse vs. Kvalitet koda)
 
-**Git commit hash sa implementiranim promjenama:** `[unijeti hash]`
-**Kratka analiza (maksimalno 4 rečenice):** `[Prokomentarisati utjecaj tuninga na brzinu/memoriju i objasniti zašto je došlo do promjene McCabe metrike i Indeksa održavanja.]`
+**Git commit hash sa implementiranim promjenama:** `[a74649f]`
+**Kratka analiza (maksimalno 4 rečenice):** `[Optimizacije su blago ubrzale metodu sa 2.545 μs na 2.309 μs. Memorija je ostala ista (3.47 KB) u svim verzijama jer se u testu slao ispravan unos, pa se else grana sa StringBuilderom nije ni izvršavala. McCabe kompleksnost je pala sa 12 na 11 u Edit1 (jednostavnija provjera u else grani) i na 10 u Edit4 jer je izbačena for petlja. Zbog toga je i Indeks održavanja (MI) skočio sa 47 na 48 u Edit4.]`
 
 ---
 
