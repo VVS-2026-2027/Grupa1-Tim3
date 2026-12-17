@@ -50,38 +50,49 @@ Originalna metoda imala je ciklomatsku kompleksnost manju od 7 i nije sadržaval
 
 ### 1.3. Diskusija kvaliteta koda
 
-**Kratka analiza (maksimalno 3 rečenice):** `[Ciklomatska kompleksnost od 12 nalazi se u rasponu od 10 do 20, što prema predstavlja alarm za pojačanu kontrolu i podjelu modula. Indeks održavanja (MI), koji je 47, je manji od 65, pa metoda spada u kategoriju teških za održavanje. Zbog toga, preporučuje se podjela metode na manje i jednostavnije module kako bi se poboljšali održivost i testabilnost.]`
+**Kratka analiza (maksimalno 3 rečenice):** `[Ciklomatska kompleksnost od 12 nalazi se u rasponu od 10 do 20, što predstavlja alarm za pojačanu kontrolu i podjelu modula. Indeks održavanja (MI), koji je 47, je manji od 65, pa metoda spada u kategoriju teških za održavanje. Zbog toga, preporučuje se podjela metode na manje i jednostavnije module kako bi se poboljšali održivost i testabilnost.]`
 
 ---
 
 ## 2. White-box testiranje
 
-**Git commit hash sa implementiranim testovima:** `[unijeti hash]`
+**Git commit hash sa implementiranim testovima:** `[de347fe]`
 
 ### 2.1. Primijenjene tehnike i pokrivenost (Code Coverage)
 
-| Tehnika testiranja             | Primjenjiva? (Da/Ne) | Obrazloženje (ako nije primjenjiva)            | Naziv unit test metoda u kodu |
-| :----------------------------- | :------------------: | :--------------------------------------------- | :---------------------------: |
-| **Statement coverage**         |      `[Da/Ne]`       | `[npr. /]`                                     |
-| **Branch (Decision) coverage** |      `[Da/Ne]`       | `[npr. /]`                                     |                               |
-| **Condition coverage**         |      `[Da/Ne]`       | `[npr. Nema složenih uslova ili primijenjeno]` |                               |
-| **MCDC coverage**              |      `[Da/Ne]`       | `[npr. Nema složenih uslova ili primijenjeno]` |                               |
-| **Loop coverage**              |      `[Da/Ne]`       | `[npr. Nema petlji]`                           |                               |
-| **Data flow coverage**         |      `[Da/Ne]`       | `[npr. Nema složenih uslova ili primijenjeno]` |                               |
-| **Path coverage**              |      `[Da/Ne]`       | `[npr. Beskonačan broj puteva zbog petlje]`    |                               |
+| Tehnika testiranja             | Primjenjiva? (Da/Ne) | Obrazloženje (ako nije primjenjiva)                                                                                  |                                                                                                                                                                                                                         Naziv unit test metoda u kodu                                                                                                                                                                                                                         |
+| :----------------------------- | :------------------: | :------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| **Statement coverage**         |        `[Da]`        | `[/]`                                                                                                                |                                                                                                                `Edit_RazlicitId_VracaNotFound`, `Edit_IspravanUnos_RacunaUsteduIRedirektuje`, `Edit_ModelStateNevalidan_UpisujeGreskuUTempData`, `Edit_KonkurentnaIzmjenaIPopustNePostoji_VracaNotFound`, `Edit_KonkurentnaIzmjenaIPopustPostoji_BacaIzuzetak`                                                                                                                |
+| **Branch (Decision) coverage** |        `[Da]`        | `[/]`                                                                                                                | `Edit_RazlicitId_VracaNotFound`, `Edit_IspravanUnos_RacunaUsteduIRedirektuje`, `Edit_ProcenatVanOpsega_VracaViewSaGreskom`, `Edit_BrojRezervacijaNijePozitivan_VracaViewSaGreskom`, `Edit_ObaPoljaNeispravna_SpajaObjeGreske`, `Edit_DvijeGreskeNaJednomPolju_SpajaObje`, `Edit_EntryBezGresaka_PreskaceGa`, `Edit_ModelStateNevalidan_UpisujeGreskuUTempData`, `Edit_KonkurentnaIzmjenaIPopustNePostoji_VracaNotFound`, `Edit_KonkurentnaIzmjenaIPopustPostoji_BacaIzuzetak` |
+| **Condition coverage**         |        `[Da]`        | `[/]`                                                                                                                |                                                                                                                                                                         `Edit_IspravanUnos_RacunaUsteduIRedirektuje`, `Edit_ProcenatVanOpsega_VracaViewSaGreskom`, `Edit_EntryBezGresaka_PreskaceGa`                                                                                                                                                                          |
+| **MCDC coverage**              |        `[Da]`        | `[/]`                                                                                                                |                                                                                                                                                                                           `Edit_IspravanUnos_RacunaUsteduIRedirektuje`, `Edit_ProcenatVanOpsega_VracaViewSaGreskom`                                                                                                                                                                                           |
+| **Loop coverage**              |        `[Da]`        | `[/]`                                                                                                                |                                                                                                                                                                      `Edit_IspravanUnos_RacunaUsteduIRedirektuje`, `Edit_ObaPoljaNeispravna_SpajaObjeGreske`, `Edit_DvijeGreskeNaJednomPolju_SpajaObje`                                                                                                                                                                       |
+| **Data flow coverage**         |        `[Da]`        | `[/]`                                                                                                                |                                                                                                                                                                                            `Edit_IspravanUnos_RacunaUsteduIRedirektuje`, `Edit_ObaPoljaNeispravna_SpajaObjeGreske`                                                                                                                                                                                            |
+| **Path coverage**              | `[Da (djelimično)]`  | `[Broj puteva je neograničen zbog petlji, pa su testirane izvodljive osnovne putanje. P2, P6 i P8 su neizvodljive.]` |                                            `Edit_RazlicitId_VracaNotFound`, `Edit_IspravanUnos_RacunaUsteduIRedirektuje`, `Edit_KonkurentnaIzmjenaIPopustNePostoji_VracaNotFound`, `Edit_KonkurentnaIzmjenaIPopustPostoji_BacaIzuzetak`, `Edit_EntryBezGresaka_PreskaceGa`, `Edit_ModelStateNevalidan_UpisujeGreskuUTempData`, `Edit_ProcenatVanOpsega_VracaViewSaGreskom`, `Edit_BrojRezervacijaNijePozitivan_VracaViewSaGreskom`                                            |
 
 ### 2.2. Dizajnirani testni slučajevi (Pregled)
 
-| ID testa  | Naziv unit test metode u kodu | Ulazni parametri | Očekivani izlaz / ponašanje | Koju granu / putanju pokriva (čvorovi sa CFG-a) |
-| :-------- | :---------------------------- | :--------------- | :-------------------------- | :---------------------------------------------- |
-| **TC-01** | `NazivTesta_1`                | `[ulaz]`         | `[izlaz]`                   | `[npr. 1 -> 2 -> 4 -> 8]`                       |
-| **TC-02** | `NazivTesta_2`                | `[ulaz]`         | `[izlaz]`                   | `[npr. 1 -> 2 -> 3 -> 5 -> 8]`                  |
-| **TC-03** | `[...]`                       | `[...]`          | `[...]`                     | `[...]`                                         |
+| ID testa  | Naziv unit test metode u kodu                           | Ulazni parametri                                     | Očekivani izlaz / ponašanje                                   | Koju granu / putanju pokriva (čvorovi sa CFG-a)      |
+| :-------- | :------------------------------------------------------ | :--------------------------------------------------- | :------------------------------------------------------------ | :--------------------------------------------------- |
+| **TC-01** | `Edit_RazlicitId_VracaNotFound`                         | `id=1, popust.id=2`                                  | `NotFound`                                                    | `1-2-3-25`                                           |
+| **TC-02** | `Edit_IspravanUnos_RacunaUsteduIRedirektuje`            | `(broj, procenat) = (1,10), (2,20), (10,100), (1,1)` | `Redirect na Index, ušteda 5 / 10 / 50 / 0.5, podaci spašeni` | `1-2-4-6-7-9-10-11-(12-11)×n-13-14-25`               |
+| **TC-03** | `Edit_ProcenatVanOpsega_VracaViewSaGreskom`             | `procenat = 0, -5`                                   | `View, greška za procenat`                                    | `1-2-4-5-7-9-18-19-20-21-22-23-22-19-24-25`          |
+| **TC-04** | `Edit_ProcenatVanOpsega_VracaViewSaGreskom`             | `procenat = 100.01, 150`                             | `View, greška za procenat`                                    | `1-2-4-6-5-7-9-18-19-20-21-22-23-22-19-24-25`        |
+| **TC-05** | `Edit_BrojRezervacijaNijePozitivan_VracaViewSaGreskom`  | `broj = 0, -1`                                       | `View, greška za broj`                                        | `1-2-4-6-7-8-9-18-19-20-21-22-23-22-19-24-25`        |
+| **TC-06** | `Edit_ObaPoljaNeispravna_SpajaObjeGreske`               | `broj=0, procenat=0`                                 | `Obje greške`                                                 | `1-2-4-5-7-8-9-18-(19-20-21-22-23-22)×2-19-24-25`    |
+| **TC-07** | `Edit_DvijeGreskeNaJednomPolju_SpajaObje`               | `dvije ručno dodane greške`                          | `Obje poruke`                                                 | `1-2-4-6-7-9-18-19-20-21-22-23-22-23-22-19-24-25`    |
+| **TC-08** | `Edit_EntryBezGresaka_PreskaceGa`                       | `jedan unos bez greške, jedan s greškom`             | `Samo poruka za procenat`                                     | `1-2-4-6-7-9-18-19-20-21-19-20-21-22-23-22-19-24-25` |
+| **TC-09** | `Edit_ModelStateNevalidan_UpisujeGreskuUTempData`       | `ručno dodana greška "Naziv"`                        | `View, isti model, poruka u TempData`                         | `1-2-4-6-7-9-18-19-20-21-22-23-22-19-24-25`          |
+| **TC-10** | `Edit_KonkurentnaIzmjenaIPopustNePostoji_VracaNotFound` | `id=999, izuzetak uključen`                          | `NotFound`                                                    | `1-2-4-6-7-9-10-11-12-11-13-15-16-25`                |
+| **TC-11** | `Edit_KonkurentnaIzmjenaIPopustPostoji_BacaIzuzetak`    | `postojeći id, izuzetak uključen`                    | `DbUpdateConcurrencyException`                                | `1-2-4-6-7-9-10-11-12-11-13-15-17-25`                |
 
 ### 2.3. Dokaz izvršavanja i pokrivenosti
 
 **Screenshot Test Runner-a i Code Coverage alata:**
-`(slika)`
+
+![Test Runner](dodatak_izvjestaju/Danis_Dudojević/TestRunner.png)
+
+![Code Coverage](dodatak_izvjestaju/Danis_Dudojević/CodeCoverage.png)
 
 ---
 
