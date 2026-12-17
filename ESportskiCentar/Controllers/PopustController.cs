@@ -385,7 +385,74 @@ namespace ESportskiCentar.Controllers
 
             return View(popust);
         }
+        // CODE TUNING: FAZA 4 - Tuning izraza: Redukcija jacine operacija (eliminacija petlje)
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit4(int id, [Bind("id,potrebanBrojRezervacija,procenat")] Popust popust)
+        {
+            if (id != popust.id)
+            {
+                return NotFound();
+            }
 
+            if (popust.procenat <= 0 || popust.procenat > 100)
+            {
+                ModelState.AddModelError("procenat", "Procenat mora biti između 1 i 100.");
+            }
+
+            if (popust.potrebanBrojRezervacija <= 0)
+            {
+                ModelState.AddModelError("potrebanBrojRezervacija", "Broj rezervacija mora biti veći od nule.");
+            }
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    // umjesto sabiranja u for petlji i dijeljenja sa brojem rezervacija, primjenjen je samo matematicki izraz
+                    double prosjecnaUsteda = BAZNA_CIJENA * (popust.procenat / 100.0);
+                    TempData["ProsjecnaUsteda"] = Math.Round(prosjecnaUsteda, 2);
+
+                    _context.Update(popust);
+                    await _context.SaveChangesAsync();
+                }
+                catch (DbUpdateConcurrencyException)
+                {
+                    if (!PopustExists(popust.id))
+                    {
+                        return NotFound();
+                    }
+                    else
+                    {
+                        throw;
+                    }
+                }
+
+                return RedirectToAction(nameof(Index));
+            }
+            else
+            {
+                var greske = new StringBuilder();
+
+                foreach (var entry in ModelState)
+                {
+                    if (entry.Value.Errors.Count > 0)
+                    {
+                        foreach (var error in entry.Value.Errors)
+                        {
+                            greske.Append(entry.Key)
+                                  .Append(": ")
+                                  .Append(error.ErrorMessage)
+                                  .Append(" | ");
+                        }
+                    }
+                }
+
+                TempData["Greska"] = greske.ToString();
+            }
+
+            return View(popust);
+        }
         // POST: Popust/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
