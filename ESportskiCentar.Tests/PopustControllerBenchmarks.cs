@@ -49,6 +49,13 @@ public class PopustControllerBenchmarks
         _kontroler.ModelState.Clear();
         await _kontroler.Edit1(1, _validanPopust);
     }
+    [Benchmark]
+    public async Task Edit2()
+    {
+        _context.ChangeTracker.Clear();
+        _kontroler.ModelState.Clear();
+        await _kontroler.Edit2(1, _validanPopust);
+    }
     private class BenchmarkTempDataProvider : ITempDataProvider
     {
         public IDictionary<string, object> LoadTempData(HttpContext context) => new Dictionary<string, object>();
