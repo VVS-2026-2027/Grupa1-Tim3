@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using System.Threading.Tasks;
 
 namespace ESportskiCentar.Controllers
@@ -155,7 +156,72 @@ namespace ESportskiCentar.Controllers
 
             return View(popust);
         }
+        // CODE TUNING: FAZA 1 - StringBuilder umjesto konkatenacije stringova (+=)
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit1(int id, [Bind("id,potrebanBrojRezervacija,procenat")] Popust popust)
+        {
+            if (id != popust.id)
+            {
+                return NotFound();
+            }
+            if (popust.procenat <= 0 || popust.procenat > 100)
+            {
+                ModelState.AddModelError("procenat", "Procenat mora biti između 1 i 100.");
+            }
+            if (popust.potrebanBrojRezervacija <= 0)
+            {
+                ModelState.AddModelError("potrebanBrojRezervacija", "Broj rezervacija mora biti veći od nule.");
+            }
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    double baznaCijena = 50.0;
+                    double ukupnaUsteda = 0;
 
+                    for (int i = 1; i <= popust.potrebanBrojRezervacija; i++)
+                    {
+                        ukupnaUsteda += baznaCijena * (popust.procenat / 100.0);
+                    }
+                    TempData["ProsjecnaUsteda"] = Math.Round(ukupnaUsteda / popust.potrebanBrojRezervacija, 2);
+                    _context.Update(popust);
+                    await _context.SaveChangesAsync();
+                }
+                catch (DbUpdateConcurrencyException)
+                {
+                    if (!PopustExists(popust.id))
+                    {
+                        return NotFound();
+                    }
+                    else
+                    {
+                        throw;
+                    }
+                }
+                return RedirectToAction(nameof(Index));
+            }
+            else
+            {
+                var greske = new StringBuilder();
+                foreach (var entry in ModelState)
+                {
+                    if (entry.Value.Errors.Count > 0)
+                    {
+                        foreach (var error in entry.Value.Errors)
+                        {
+                            greske.Append(entry.Key)
+                                    .Append(": ")
+                                    .Append(error.ErrorMessage)
+                                    .Append(" | ");
+                        }
+                    }
+                }
+                TempData["Greska"] = greske.ToString();
+            }
+
+            return View(popust);
+        }
         // GET: Popust/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
