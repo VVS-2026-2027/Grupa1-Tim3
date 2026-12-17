@@ -101,11 +101,26 @@ namespace ESportskiCentar.Controllers
             {
                 return NotFound();
             }
-
+            if (popust.procenat <= 0 || popust.procenat > 100)
+            {
+                ModelState.AddModelError("procenat", "Procenat mora biti između 1 i 100.");
+            }
+            if (popust.potrebanBrojRezervacija <= 0)
+            {
+                ModelState.AddModelError("potrebanBrojRezervacija", "Broj rezervacija mora biti veći od nule.");
+            }
             if (ModelState.IsValid)
             {
                 try
                 {
+                    double baznaCijena = 50.0;
+                    double ukupnaUsteda = 0;
+
+                    for (int i = 1; i <= popust.potrebanBrojRezervacija; i++)
+                    {
+                        ukupnaUsteda += baznaCijena * (popust.procenat / 100.0);
+                    }
+                    TempData["ProsjecnaUsteda"] = Math.Round(ukupnaUsteda / popust.potrebanBrojRezervacija, 2);
                     _context.Update(popust);
                     await _context.SaveChangesAsync();
                 }
@@ -124,11 +139,20 @@ namespace ESportskiCentar.Controllers
             }
             else
             {
-                var greske = ModelState
-                    .Where(x => x.Value.Errors.Any())
-                    .Select(x => $"{x.Key}: {string.Join(", ", x.Value.Errors.Select(e => e.ErrorMessage))}");
-                TempData["Greska"] = string.Join(" | ", greske);
+                string greskeTekst = "";
+                foreach (var entry in ModelState)
+                {
+                    if (entry.Value != null && entry.Value.Errors.Any())
+                    {
+                        foreach (var error in entry.Value.Errors)
+                        {
+                            greskeTekst += entry.Key + ": " + error.ErrorMessage + " | ";
+                        }
+                    }
+                }
+                TempData["Greska"] = greskeTekst;
             }
+
             return View(popust);
         }
 
