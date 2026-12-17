@@ -212,5 +212,11 @@ namespace ESportskiCentar.Tests
                 return base.SaveChangesAsync(cancellationToken);
             }
         }
+        // CODE TUNING
+        [TestMethod]
+        public void PokreniMjerenje()
+        {
+            BenchmarkDotNet.Running.BenchmarkRunner.Run<PopustControllerBenchmarks>();
+        }
     }
 }
