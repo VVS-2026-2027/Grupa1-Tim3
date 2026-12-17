@@ -40,7 +40,7 @@ Originalna metoda imala je ciklomatsku kompleksnost manju od 7 i nije sadržaval
   | **P3** | sve OK, jedna iteracija for petlje | `1 -> 2 -> 4 -> 6 -> 7 -> 9 -> 10 -> 11 -> 12 -> 11 -> 13 -> 14 -> 25` |
   | **P4** | greška u bazi, popust ne postoji | `1 -> 2 -> 4 -> 6 -> 7 -> 9 -> 10 -> 11 -> 12 -> 11 -> 13 -> 15 -> 16 -> 25` |
   | **P5** | greška u bazi, popust postoji | `1 -> 2 -> 4 -> 6 -> 7 -> 9 -> 10 -> 11 -> 12 -> 11 -> 13 -> 15 -> 17 -> 25` |
-  | **P6** | entry.Value je null | `1 -> 2 -> 4 -> 6 -> 7 -> 9 -> 18 -> 19 -> 20 -> 19 -> 20 -> 21 -> 22 -> 23 -> 22 -> 19 -> 24 -> 25` |
+  | **P6** | entry.Value je null (teorijski, neizvodljivo pri iteraciji kroz ModelState) | `1 -> 2 -> 4 -> 6 -> 7 -> 9 -> 18 -> 19 -> 20 -> 19 -> 20 -> 21 -> 22 -> 23 -> 22 -> 19 -> 24 -> 25` |
   | **P7** | nema grešaka u Errors za trenutni entry | `1 -> 2 -> 4 -> 6 -> 7 -> 9 -> 18 -> 19 -> 20 -> 21 -> 19 -> 20 -> 21 -> 22 -> 23 -> 22 -> 19 -> 24 -> 25` |
   | **P8** | preskoči foreach za greške (teorijski, neizvodljivo nakon Errors.Any() == true) | `1 -> 2 -> 4 -> 6 -> 7 -> 9 -> 18 -> 19 -> 20 -> 21 -> 22 -> 19 -> 24 -> 25` |
   | **P9** | uđe u foreach i obradi greške | `1 -> 2 -> 4 -> 6 -> 7 -> 9 -> 18 -> 19 -> 20 -> 21 -> 22 -> 23 -> 22 -> 19 -> 24 -> 25` |
@@ -102,44 +102,46 @@ Originalna metoda imala je ciklomatsku kompleksnost manju od 7 i nije sadržaval
 
 ### 3.1. Pregled primijenjenih tehnika i rezultata mjerenja
 
-| Faza / Tehnika tuninga                                 | Git Commit Hash | Opis izmjene (1 rečenica)                                                                                           | Vrijeme izvršavanja ($\mu s$ / $ms$) | Alocirana memorija (B / KB) | McCabe ($V(G)$) | Indeks održavanja (MI) |
-| :----------------------------------------------------- | :-------------: | :------------------------------------------------------------------------------------------------------------------ | :----------------------------------: | :-------------------------: | :-------------: | :--------------------: |
-| **0. Baseline (prije tuninga)**                        |    `5b7af6b`    | Početno stanje metode                                                                                               |              `2.545 μs`              |          `3.47 KB`          |      `12`       |          `47`          |
-| **1. StringBuilder**                                   |    `7824355`    | Zamijenjena konkatenacija stringova (+=) u else grani sa StringBuilder.                                             |              `2.400 μs`              |          `3.47 KB`          |      `11`       |          `47`          |
-| **2. Minimiziranje rada unutar petlje**                |    `0873974`    | Konstantni izraz baznaCijena \* (popust.procenat / 100.0) izvučen izvan for petlje u varijablu ustedaPoRezervaciji. |              `2.265 μs`              |          `3.47 KB`          |      `11`       |          `46`          |
-| **3. Inicijalizacija za vrijeme kompilacije**          |    `6508463`    | Lokalna varijabla baznaCijena zamijenjena konstantom na nivou klase (private const double BAZNA_CIJENA = 50.0).     |              `2.402 μs`              |          `3.47 KB`          |      `11`       |          `47`          |
-| **4. Redukcija jačine operacija (eliminacija petlje)** |    `a74649f`    | Uklonjena for petlja i naknadno dijeljenje te zamijenjeni direktnim matematičkim izrazom.                           |              `2.309 μs`              |          `3.47 KB`          |      `10`       |          `48`          |
+| Faza / Tehnika tuninga                                 | Git Commit Hash | Opis izmjene (1 rečenica)                                                                                                                  | Vrijeme izvršavanja ($\mu s$ / $ms$) | Alocirana memorija (B / KB) | McCabe ($V(G)$) | Indeks održavanja (MI) |
+| :----------------------------------------------------- | :-------------: | :----------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------: | :-------------------------: | :-------------: | :--------------------: |
+| **0. Baseline (prije tuninga)**                        |    `5b7af6b`    | Početno stanje metode                                                                                                                      |              `2.545 μs`              |          `3.47 KB`          |      `12`       |          `47`          |
+| **1. StringBuilder (i tuning logičkih izraza)**        |    `7824355`    | Zamijenjena konkatenacija stringova (+=) u else grani sa StringBuilder, a provjera Errors.Any() zamijenjena je provjerom Errors.Count > 0. |              `2.400 μs`              |          `3.47 KB`          |      `11`       |          `47`          |
+| **2. Minimiziranje rada unutar petlje**                |    `0873974`    | Konstantni izraz baznaCijena \* (popust.procenat / 100.0) izvučen izvan for petlje u varijablu ustedaPoRezervaciji.                        |              `2.265 μs`              |          `3.47 KB`          |      `11`       |          `46`          |
+| **3. Inicijalizacija za vrijeme kompilacije**          |    `6508463`    | Lokalna varijabla baznaCijena zamijenjena konstantom na nivou klase (private const double BAZNA_CIJENA = 50.0).                            |              `2.402 μs`              |          `3.47 KB`          |      `11`       |          `47`          |
+| **4. Redukcija jačine operacija (eliminacija petlje)** |    `a74649f`    | Uklonjena for petlja i naknadno dijeljenje te zamijenjeni direktnim matematičkim izrazom.                                                  |              `2.309 μs`              |          `3.47 KB`          |      `10`       |          `48`          |
 
 ### 3.2. Diskusija (Performanse vs. Kvalitet koda)
 
 **Git commit hash sa implementiranim promjenama:** `[a74649f]`
-**Kratka analiza (maksimalno 4 rečenice):** `[Optimizacije su blago ubrzale metodu sa 2.545 μs na 2.309 μs. Memorija je ostala ista (3.47 KB) u svim verzijama jer se u testu slao ispravan unos, pa se else grana sa StringBuilderom nije ni izvršavala. McCabe kompleksnost je pala sa 12 na 11 u Edit1 (jednostavnija provjera u else grani) i na 10 u Edit4 jer je izbačena for petlja. Zbog toga je i Indeks održavanja (MI) skočio sa 47 na 48 u Edit4.]`
+**Kratka analiza (maksimalno 4 rečenice):** `[Optimizacije su blago ubrzale metodu sa 2.545 μs na 2.309 μs. Memorija je ostala ista (3.47 KB) u svim verzijama jer se u testu slao ispravan unos, pa se else grana nije izvršavala. McCabe kompleksnost pala je sa 12 na 11 nakon prve faze tuninga, a zatim na 10 nakon eliminacije for petlje u Edit4. Indeks održavanja (MI) povećao se sa 47 na 48 u Edit4.]`
 
 ---
 
 ## 4. Refaktoring
 
-**Finalni Git commit hash (nakon refaktoringa):** `[unijeti hash]`
+**Finalni Git commit hash (nakon refaktoringa):** `[387f710]`
 
 ### 4.1. Pregled refaktoring koraka po checklisti
 
-| Redni br. | Naziv refaktoring tehnike     | Stavka iz checkliste (Predavanje 8-1) | Kratki opis promjene u kodu                      |
-| :-------: | :---------------------------- | :------------------------------------ | :----------------------------------------------- |
-|  **1.**   | `[npr. Extract Method]`       | `[npr. Stavka 4 - Preduga metoda]`    | `[Izdvojen blok za validaciju u zasebnu metodu]` |
-|  **2.**   | `[npr. Replace Magic Number]` | `[npr. Stavka 12 - Magični brojevi]`  | `[Uvedene konstante za koeficijente]`            |
-|  **3.**   | `[...]`                       | `[...]`                               | `[...]`                                          |
+| Redni br. | Naziv refaktoring tehnike                             | Stavka iz checkliste (Predavanje 8-1)                                                                                                          | Kratki opis promjene u kodu                                                                                                                      |
+| :-------: | :---------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------- |
+|  **1.**   | Extract a routine                                     | Routine Level Refactorings - Extract a routine                                                                                                 | Izdvojena validacija (ValidirajPopust), izračun uštede (IzracunajProsjecnuUstedu) i obrada grešaka (FormatirajGreske) u zasebne privatne metode. |
+|  **2.**   | Replace a magic number with a named constant          | Data Level Refactorings - Replace a magic number with a named constant                                                                         | Magični brojevi 50.0, 0, 100 i 100.0 zamijenjeni imenovanim konstantama BAZNA_CIJENA_REFACTOR, MIN_PROCENAT, MAX_PROCENAT i DIJELITELJ_SA_STO.   |
+|  **3.**   | Return as soon as you know the answer                 | Statement Level Refactorings - Return as soon as you know the answer instead of assigning a return value within nested if-then-else statements | Uveden rani povratak (if (!ModelState.IsValid) return View(popust);) čime je uklonjena nepotrebna else grana i smanjeno ugniježđavanje.          |
+|  **4.**   | Substitute a simple algorithm for a complex algorithm | Routine Level Refactorings - Substitute a simple algorithm for a complex algorithm                                                             | Ugniježđene foreach petlje i StringBuilder u obradi grešaka zamijenjeni jednostavnim LINQ izrazom (SelectMany + string.Join).                    |
 
 ### 4.2. Poređenje metrika (Poslije tuninga vs. Poslije refaktoringa)
 
 | Metrika (Code Metrics)                | Poslije Code Tuninga (Faza 3) | Poslije Refaktoringa (Faza 4) | Promjena ($\Delta$) |
 | :------------------------------------ | :---------------------------: | :---------------------------: | :-----------------: |
-| **Ciklomatska kompleksnost ($V(G)$)** |           `[broj]`            |           `[broj]`            |     `[npr. -4]`     |
-| **Broj linija koda (LOC)**            |           `[broj]`            |           `[broj]`            |    `[npr. -12]`     |
-| **Indeks održavanja (MI)**            |           `[broj]`            |           `[broj]`            |    `[npr. +15]`     |
+| **Ciklomatska kompleksnost ($V(G)$)** |            `[10]`             |             `[4]`             |       `[-6]`        |
+| **Broj linija koda (LOC)**            |            `[68]`             |            `[31]`             |       `[-37]`       |
+| **Indeks održavanja (MI)**            |            `[48]`             |            `[58]`             |       `[+10]`       |
 
 **Screenshot finalnog stanja Code Metrics alata:**
-`(slika)`
+
+![Final Code Metrics](dodatak_izvjestaju/Danis_Dudojević/FinalCodeMetrics.png)
 
 ### 4.3. Zaključak o refaktoringu
 
-**Kratka analiza (maksimalno 3 rečenice):** `[Kako je refaktoring utjecao na čitljivost i metrike?]`
+**Kratka analiza (maksimalno 3 rečenice):** `[Refaktoring je podjelom metode na manje cjeline i uvođenjem ranog povratka smanjio ciklomatsku kompleksnost sa 10 na 4, a broj linija koda sa 68 na 31. Zamjenom magičnih brojeva konstantama i jednostavnijom implementacijom obrade grešaka povećana je čitljivost, a indeks održavanja (MI) porastao je sa 48 na 58.]`
