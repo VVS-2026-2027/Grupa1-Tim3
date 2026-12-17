@@ -15,28 +15,42 @@ Originalna metoda imala je ciklomatsku kompleksnost manju od 7 i nije sadržaval
 
 ## 1. McCabe metrika i kontrolni graf
 
-**Početni Git commit hash (baseline):** `[unijeti hash, npr. a1b2c3d]`
+**Početni Git commit hash (baseline):** `[ed74e55]`
 
 ### 1.1. Poređenje ručnog proračuna i IDE alata
 
-| Metrika                               | Ručni proračun | Rezultat IDE alata (Code Metrics) | Napomena / Razlika                   |
-| :------------------------------------ | :------------: | :-------------------------------: | :----------------------------------- |
-| **Ciklomatska kompleksnost ($V(G)$)** |    `[broj]`    |             `[broj]`              | `[npr. Identično / Razlika zbog...]` |
-| **Broj linija koda (LOC)**            |       -        |             `[broj]`              | -                                    |
-| **Indeks održavanja (MI)**            |       -        |             `[broj]`              | -                                    |
-| **Dubina nasljeđivanja / Coupling**   |       -        |             `[broj]`              | -                                    |
+| Metrika                               | Ručni proračun | Rezultat IDE alata (Code Metrics) | Napomena / Razlika |
+| :------------------------------------ | :------------: | :-------------------------------: | :----------------- |
+| **Ciklomatska kompleksnost ($V(G)$)** |     `[12]`     |              `[12]`               | `[Identično]`      |
+| **Broj linija koda (LOC)**            |       -        |              `[65]`               | -                  |
+| **Indeks održavanja (MI)**            |       -        |              `[47]`               | -                  |
+| **Dubina nasljeđivanja / Coupling**   |       -        |              `[21]`               | -                  |
 
 ### 1.2. Kontrolni graf i IDE Code Metrics
 
 - **Rukom nacrtan kontrolni graf (CFG):**
-  _(slika)_
+  ![Kontrolni graf](dodatak_izvjestaju/Danis_Dudojević/KontrolniGraf.jpg)
 - **Screenshot IDE Code Metrics alata:**
-  _(slika)_
+  ![Code Metrics](dodatak_izvjestaju/Danis_Dudojević/CodeMetrics.png)
 - **Raspisane putanje u kontrolom grafu:** _(Iz nacrtanog kontrolnog grafa raspisati sve moguće putanje izvršenja koda na osnovu kojih će u nastavku biti kreirani testni slučajevi)_
+  | Putanja | Opis | Redoslijed čvorova |
+  | :--- | :--- | :--- |
+  | **P1** | različit ID | `1 -> 2 -> 3 -> 25` |
+  | **P2** | sve OK, preskoči for petlju (teorijski, neizvodljivo zbog validacije) | `1 -> 2 -> 4 -> 6 -> 7 -> 9 -> 10 -> 11 -> 13 -> 14 -> 25` |
+  | **P3** | sve OK, jedna iteracija for petlje | `1 -> 2 -> 4 -> 6 -> 7 -> 9 -> 10 -> 11 -> 12 -> 11 -> 13 -> 14 -> 25` |
+  | **P4** | greška u bazi, popust ne postoji | `1 -> 2 -> 4 -> 6 -> 7 -> 9 -> 10 -> 11 -> 12 -> 11 -> 13 -> 15 -> 16 -> 25` |
+  | **P5** | greška u bazi, popust postoji | `1 -> 2 -> 4 -> 6 -> 7 -> 9 -> 10 -> 11 -> 12 -> 11 -> 13 -> 15 -> 17 -> 25` |
+  | **P6** | entry.Value je null | `1 -> 2 -> 4 -> 6 -> 7 -> 9 -> 18 -> 19 -> 20 -> 19 -> 20 -> 21 -> 22 -> 23 -> 22 -> 19 -> 24 -> 25` |
+  | **P7** | nema grešaka u Errors za trenutni entry | `1 -> 2 -> 4 -> 6 -> 7 -> 9 -> 18 -> 19 -> 20 -> 21 -> 19 -> 20 -> 21 -> 22 -> 23 -> 22 -> 19 -> 24 -> 25` |
+  | **P8** | preskoči foreach za greške (teorijski, neizvodljivo nakon Errors.Any() == true) | `1 -> 2 -> 4 -> 6 -> 7 -> 9 -> 18 -> 19 -> 20 -> 21 -> 22 -> 19 -> 24 -> 25` |
+  | **P9** | uđe u foreach i obradi greške | `1 -> 2 -> 4 -> 6 -> 7 -> 9 -> 18 -> 19 -> 20 -> 21 -> 22 -> 23 -> 22 -> 19 -> 24 -> 25` |
+  | **P10** | procenat <= 0 | `1 -> 2 -> 4 -> 5 -> 7 -> 9 -> 18 -> 19 -> 20 -> 21 -> 22 -> 23 -> 22 -> 19 -> 24 -> 25` |
+  | **P11** | procenat > 100 | `1 -> 2 -> 4 -> 6 -> 5 -> 7 -> 9 -> 18 -> 19 -> 20 -> 21 -> 22 -> 23 -> 22 -> 19 -> 24 -> 25` |
+  | **P12** | broj rezervacija <= 0 | `1 -> 2 -> 4 -> 6 -> 7 -> 8 -> 9 -> 18 -> 19 -> 20 -> 21 -> 22 -> 23 -> 22 -> 19 -> 24 -> 25` |
 
 ### 1.3. Diskusija kvaliteta koda
 
-**Kratka analiza (maksimalno 3 rečenice):** `[Ovdje objasniti šta dobijene vrijednosti govore o održivosti i testabilnosti metode.]`
+**Kratka analiza (maksimalno 3 rečenice):** `[Ciklomatska kompleksnost od 12 nalazi se u rasponu od 10 do 20, što prema predstavlja alarm za pojačanu kontrolu i podjelu modula. Indeks održavanja (MI), koji je 47, je manji od 65, pa metoda spada u kategoriju teških za održavanje. Zbog toga, preporučuje se podjela metode na manje i jednostavnije module kako bi se poboljšali održivost i testabilnost.]`
 
 ---
 
