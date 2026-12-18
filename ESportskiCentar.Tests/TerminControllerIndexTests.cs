@@ -391,5 +391,13 @@ namespace ESportskiCentar.Tests
 
             return termin.id;
         }
+        // CODE TUNING
+        [TestMethod]
+        [TestCategory("Benchmark")]
+        public void PokreniMjerenjeIndex()
+        {
+            BenchmarkDotNet.Running.BenchmarkRunner
+                .Run<TerminControllerIndexBenchmarks>();
+        }
     }
 }
