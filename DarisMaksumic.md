@@ -63,7 +63,7 @@ Originalna metoda nije sadržavala  petlje ni algoritme preračunavanja, iako je
 
 ## 2. White-box testiranje
 
- **Git commit hash sa implementiranim testovima:** `[unijeti hash]`
+ **Git commit hash sa implementiranim testovima:** `[53043e8]`
 
 ### 2.1. Primijenjene tehnike i pokrivenost (Code Coverage)
 
