@@ -218,6 +218,71 @@ namespace ESportskiCentar.Controllers
 
             return View(lista);
         }
+        public async Task<IActionResult> Index3(DateTime? datumOd, DateTime? datumDo, Sport? sport)
+        {
+            if (datumOd.HasValue && datumDo.HasValue && datumDo < datumOd)
+            {
+                ModelState.AddModelError(string.Empty, "Datum kraja ne može biti prije datuma početka!");
+                return View(new List<Termin>());
+            }
+            bool uloga = !User.IsInRole("Administrator") && !User.IsInRole("Radnik");
+            if (uloga && (datumOd < VrijemeHelper.SadaLokalno() || datumDo < VrijemeHelper.SadaLokalno()))
+            {
+                ModelState.AddModelError(string.Empty, "Ne možete tražiti termine u prošlosti!");
+                return View(new List<Termin>());
+            }
+
+            var termini = _context.Termini
+                .Include(t => t.Teren)
+                .AsQueryable();
+
+            if (uloga)
+            {
+                termini = termini.Where(t => !t.rezervisan && t.datum > VrijemeHelper.SadaLokalno());
+            }
+
+            if (datumOd.HasValue)
+                termini = termini.Where(t => t.datum.Date >= datumOd.Value.Date);
+
+            if (datumDo.HasValue)
+                termini = termini.Where(t => t.datum.Date <= datumDo.Value.Date);
+
+            if (sport.HasValue)
+                termini = termini.Where(t => t.Teren.sport == sport.Value);
+
+            ViewBag.DatumOd = datumOd?.ToString("yyyy-MM-dd");
+            ViewBag.DatumDo = datumDo?.ToString("yyyy-MM-dd");
+            ViewBag.Sport = sport;
+            var lista = await termini.OrderBy(t => t.datum).ToListAsync();
+
+            int brojSlobodnih = 0;
+            int brojZauzetih = 0;
+
+
+
+            double ukupnaCijena = 0;
+
+            foreach (var termin in lista)
+            {
+                if (termin.rezervisan)
+                    brojZauzetih++;
+             
+                ukupnaCijena += termin.cijena;
+            }
+            brojSlobodnih = lista.Count - brojZauzetih;
+            double? prosjecnaCijena = null;
+
+            if (lista.Count > 0)
+            {
+                prosjecnaCijena = ukupnaCijena / lista.Count;
+            }
+
+            ViewBag.BrojSlobodnih = brojSlobodnih;
+            ViewBag.BrojZauzetih = brojZauzetih;
+            ViewBag.ProsjecnaCijena = prosjecnaCijena;
+
+            return View(lista);
+        }
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)

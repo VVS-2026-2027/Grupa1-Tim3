@@ -126,8 +126,8 @@ Originalna metoda nije sadržavala  petlje ni algoritme preračunavanja, iako je
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: |
 | **0. Baseline (prije tuninga)** | `[06e4310]` | Početno stanje metode | `[1,397 ms]` | `[ 2,04 MB]` | `[20]` | `[41]` |
 | **1. [Jamming]** | `[4c4b4b7]` | `[Dvije foreach petlje koje prolaze kroz istu listu spojene su u jednu petlju koja istovremeno računa broj slobodnih i zauzetih termina te ukupnu cijenu termina.]` | `[982,7 µs]` | `[2,04 MB]` | `[19]` | `[42]` |
-| **2. [Eliminacija dijelova izraza]** | `[hash]` | `[Ponovljena provjera korisničkih uloga izračunata je jednom i spremljena u logičku varijablu.]` | `[1,008 ms]` | `[2,04 MB]` | `[18]` | `[42]` |
-| **3. [Naziv tehnike 3]** | `[hash]` | `[šta je urađeno]` | `[vrijeme]` | `[memorija]` | `[broj]` | `[broj]` |
+| **2. [Eliminacija dijelova izraza]** | `[2d4bbb5]` | `[Ponovljena provjera korisničkih uloga izračunata je jednom i spremljena u logičku varijablu.]` | `[1,008 ms]` | `[2,04 MB]` | `[18]` | `[42]` |
+| **3. [Minimiziranje rada unutar petlje]** | `[hash]` | `[Broj slobodnih termina sada se računa  izvan petlje oduzimanjem broja zauzetih termina od ukupnog broja termina.]` | `[1,033ms]` | `[2,04 MB]` | `[18]` | `[41]` |
 
 ### 3.2. Diskusija (Performanse vs. Kvalitet koda)
  **Git commit hash sa implementiranim promjenama:** `[unijeti hash]`
