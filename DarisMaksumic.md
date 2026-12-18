@@ -33,7 +33,10 @@ Originalna metoda nije sadržavala  petlje ni algoritme preračunavanja, iako je
   ![Kontrolni graf - prvi dio](dodatak_izvjestaju/Daris_Maksumic/KontrolniGraf1.jpg)
 
   ![Kontrolni graf - drugi dio](dodatak_izvjestaju/Daris_Maksumic/KontrolniGraf2.jpg)
- ![Code Metrics](dodatak_izvjestaju/Daris_Maksumic/CodeMetrics.png)
+ * **Screenshot IDE Code Metrics alata:**
+
+  ![Code Metrics](dodatak_izvjestaju/Daris_Maksumic/CodeMetrics.png)
+
 * **Raspisane putanje u kontrolnom grafu:**
 
 | **Putanja** | **Opis** | **Redoslijed čvorova** |
@@ -154,7 +157,10 @@ Originalna metoda nije sadržavala  petlje ni algoritme preračunavanja, iako je
 | **Ciklomatska kompleksnost ($V(G)$)** | `[18]` | `[9]` | `[-9]` |
 | **Broj linija koda (LOC)** | `[65]` | `[28]` | `[-37]` |
 | **Indeks održavanja (MI)** | `[41]` | `[56]` | `[+15]` |
- **Screenshot finalnog stanja Code Metrics alata:**
-![Final Code Metrics](dodatak_izvjestaju/Daris_Maksumic/finalCodeMetrics.png)
+
+**Screenshot finalnog stanja Code Metrics alata:**
+
+![Final Code Metrics](dodatak_izvjestaju/Daris_Maksumic/FinalCodeMetrics.png)
+
 ### 4.3. Zaključak o refaktoringu
  **Kratka analiza (maksimalno 3 rečenice):** `[ Refaktoringom je metoda podijeljena na manje, jasno definisane cjeline, čime su poboljšane njena čitljivost, održivost i testabilnost te smanjeno dupliranje koda. Ciklomatska kompleksnost glavne metode smanjena je sa 18 na 9, broj linija koda sa 65 na 28, a indeks održavanja povećan je sa 41 na 56. Uspješnim izvršavanjem svih 21 prethodno definisanih unit testova potvrđeno je da je funkcionalnost obuhvaćena testovima ostala nepromijenjena, što predstavlja osnovni cilj refaktoringa.]`
