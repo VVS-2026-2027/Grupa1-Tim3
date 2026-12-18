@@ -1,8 +1,8 @@
 # Izvještaj – Projektni zadatak II (Verifikacija i validacija softvera)
 
-* **Ime i prezime studenta:** Daris Maksumić
-* **Broj indeksa:** 20140
-* **Tim / Grupa:** [1/3]
+* **Ime i prezime studenta:**[ Daris Maksumić]
+* **Broj indeksa:** [20140]
+* **Tim / Grupa:** [3/1]
 * **Analizirana metoda:** TerminController.Index() 
 
 
@@ -16,26 +16,48 @@ Originalna metoda nije sadržavala  petlje ni algoritme preračunavanja, iako je
 
 ## 1. McCabe metrika i kontrolni graf 
 
-**Početni Git commit hash (baseline):** `[unijeti hash, npr. a1b2c3d]`
+**Početni Git commit hash (baseline):**[a5f0a38]
 
 ### 1.1. Poređenje ručnog proračuna i IDE alata
 
 | Metrika | Ručni proračun | Rezultat IDE alata (Code Metrics) | Napomena / Razlika |
 | :--- | :---: | :---: | :--- |
-| **Ciklomatska kompleksnost ($V(G)$)** | `[broj]` | `[broj]` | `[npr. Identično / Razlika zbog...]` |
-| **Broj linija koda (LOC)** | - | `[broj]` | - |
-| **Indeks održavanja (MI)** | - | `[broj]` | - |
-| **Dubina nasljeđivanja / Coupling** | - | `[broj]` | - |
+| **Ciklomatska kompleksnost ($V(G)$)** | `[17]` | `[20]` | `[Razlika zbog operatora && unutar LINQ predikata(kod filtriranja liste) i dva operatora ?. koji nisu posebno prikazani u kontrolnom grafu.]` |
+| **Broj linija koda (LOC)** | - | `[68]` | - |
+| **Indeks održavanja (MI)** | - | `[41]` | - |
+| **Dubina nasljeđivanja / Coupling** | - | `[23]` | - |
 
 ### 1.2. Kontrolni graf i IDE Code Metrics
 * **Rukom nacrtan kontrolni graf (CFG):** 
   *(slika)*
 * **Screenshot IDE Code Metrics alata:**
-  *(slika)*
-* **Raspisane putanje u kontrolom grafu:** *(Iz nacrtanog kontrolnog grafa raspisati sve moguće putanje izvršenja koda na osnovu kojih će u nastavku biti kreirani testni slučajevi)*
+ ![Code Metrics](dodatak_izvjestaju/Daris_Maksumic/CodeMetrics.png)
+* **Raspisane putanje u kontrolnom grafu:**
+
+| **Putanja** | **Opis** | **Redoslijed čvorova** |
+| :--- | :--- | :--- |
+| **P1** | Administrator, bez filtera, prazna lista | `1 -> 2 -> 5 -> 11 -> 12 -> 15 -> 17 -> 19 -> 21 -> 22 -> 26 -> 27 -> 29 -> 30 -> 32 -> 33` |
+| **P2** | Datum kraja je prije datuma početka | `1 -> 2 -> 3 -> 4 -> 7 -> 33` |
+| **P3** | Obični korisnik, početni datum u prošlosti | `1 -> 2 -> 3 -> 5 -> 6 -> 8 -> 10 -> 33` |
+| **P4** | Obični korisnik, završni datum u prošlosti | `1 -> 2 -> 5 -> 6 -> 8 -> 9 -> 10 -> 33` |
+| **P5** | Radnik, bez filtera, prazna lista | `1 -> 2 -> 5 -> 6 -> 11 -> 12 -> 13 -> 15 -> 17 -> 19 -> 21 -> 22 -> 26 -> 27 -> 29 -> 30 -> 32 -> 33` |
+| **P6** | Obični korisnik, bez filtera, prazna lista | `1 -> 2 -> 5 -> 6 -> 8 -> 9 -> 11 -> 12 -> 13 -> 14 -> 15 -> 17 -> 19 -> 21 -> 22 -> 26 -> 27 -> 29 -> 30 -> 32 -> 33` |
+| **P7** | Administrator, filter početnog datuma, prazna lista | `1 -> 2 -> 3 -> 5 -> 11 -> 12 -> 15 -> 16 -> 17 -> 19 -> 21 -> 22 -> 26 -> 27 -> 29 -> 30 -> 32 -> 33` |
+| **P8** | Administrator, filter završnog datuma, prazna lista | `1 -> 2 -> 5 -> 11 -> 12 -> 15 -> 17 -> 18 -> 19 -> 21 -> 22 -> 26 -> 27 -> 29 -> 30 -> 32 -> 33` |
+| **P9** | Administrator, oba datuma ispravna, prazna lista | `1 -> 2 -> 3 -> 4 -> 5 -> 11 -> 12 -> 15 -> 16 -> 17 -> 18 -> 19 -> 21 -> 22 -> 26 -> 27 -> 29 -> 30 -> 32 -> 33` |
+| **P10** | Administrator, filter sporta, prazna lista | `1 -> 2 -> 5 -> 11 -> 12 -> 15 -> 17 -> 19 -> 20 -> 21 -> 22 -> 26 -> 27 -> 29 -> 30 -> 32 -> 33` |
+| **P11** | Administrator, jedan slobodan termin | `1 -> 2 -> 5 -> 11 -> 12 -> 15 -> 17 -> 19 -> 21 -> 22 -> 23 -> 25 -> 22 -> 26 -> 27 -> 28 -> 27 -> 29 -> 30 -> 31 -> 32 -> 33` |
+| **P12** | Administrator, jedan zauzet termin | `1 -> 2 -> 5 -> 11 -> 12 -> 15 -> 17 -> 19 -> 21 -> 22 -> 23 -> 24 -> 22 -> 26 -> 27 -> 28 -> 27 -> 29 -> 30 -> 31 -> 32 -> 33` |
+| **P13** | Administrator, dva slobodna termina | `1 -> 2 -> 5 -> 11 -> 12 -> 15 -> 17 -> 19 -> 21 -> 22 -> 23 -> 25 -> 22 -> 23 -> 25 -> 22 -> 26 -> 27 -> 28 -> 27 -> 28 -> 27 -> 29 -> 30 -> 31 -> 32 -> 33` |
+| **P14** | Promjena uloge administratora u radnika (teorijski, neizvodljivo) | `1 -> 2 -> 5 -> 11 -> 12 -> 13 -> 15 -> 17 -> 19 -> 21 -> 22 -> 26 -> 27 -> 29 -> 30 -> 32 -> 33` |
+| **P15** | Promjena uloge administratora u običnog korisnika (teorijski, neizvodljivo) | `1 -> 2 -> 5 -> 11 -> 12 -> 13 -> 14 -> 15 -> 17 -> 19 -> 21 -> 22 -> 26 -> 27 -> 29 -> 30 -> 32 -> 33` |
+| **P16** | Početni datum je null, ali se primjenjuje njegov filter (teorijski, neizvodljivo) | `1 -> 2 -> 5 -> 11 -> 12 -> 15 -> 16 -> 17 -> 19 -> 21 -> 22 -> 26 -> 27 -> 29 -> 30 -> 32 -> 33` |
+| **P17** | Prva foreach petlja ima 0, a druga 1 iteraciju (teorijski, neizvodljivo jer obje koriste istu listu) | `1 -> 2 -> 5 -> 11 -> 12 -> 15 -> 17 -> 19 -> 21 -> 22 -> 26 -> 27 -> 28 -> 27 -> 29 -> 30 -> 32 -> 33` |
+
+
 
 ### 1.3. Diskusija kvaliteta koda
- **Kratka analiza (maksimalno 3 rečenice):** `[Ovdje objasniti šta dobijene vrijednosti govore o održivosti i testabilnosti metode.]`
+ **Kratka analiza (maksimalno 3 rečenice):** `[Ciklomatska kompleksnost metode od 20 ukazuje na potrebu za pojačanom kontrolom i podjelom metode na manje cjeline. Indeks održavanja od 41 manji je od 65, zbog čega metoda pripada kategoriji teških za održavanje. Primjenom code tuninga i refaktoringa potrebno je smanjiti kompleksnost te poboljšati čitljivost, održivost i testabilnost metode.]`
 
 ---
 
