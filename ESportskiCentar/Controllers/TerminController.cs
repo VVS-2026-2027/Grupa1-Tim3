@@ -53,8 +53,37 @@ namespace ESportskiCentar.Controllers
             ViewBag.DatumOd = datumOd?.ToString("yyyy-MM-dd");
             ViewBag.DatumDo = datumDo?.ToString("yyyy-MM-dd");
             ViewBag.Sport = sport;
-
             var lista = await termini.OrderBy(t => t.datum).ToListAsync();
+
+            int brojSlobodnih = 0;
+            int brojZauzetih = 0;
+
+            foreach (var termin in lista)
+            {
+                if (termin.rezervisan)
+                    brojZauzetih++;
+                else
+                    brojSlobodnih++;
+            }
+
+            double ukupnaCijena = 0;
+
+            foreach (var termin in lista)
+            {
+                ukupnaCijena += termin.cijena;
+            }
+
+            double? prosjecnaCijena = null;
+
+            if (lista.Count > 0)
+            {
+                prosjecnaCijena = ukupnaCijena / lista.Count;
+            }
+
+            ViewBag.BrojSlobodnih = brojSlobodnih;
+            ViewBag.BrojZauzetih = brojZauzetih;
+            ViewBag.ProsjecnaCijena = prosjecnaCijena;
+
             return View(lista);
         }
 
