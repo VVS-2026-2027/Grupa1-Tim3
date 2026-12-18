@@ -67,27 +67,49 @@ Originalna metoda nije sadržavala  petlje ni algoritme preračunavanja, iako je
 
 ### 2.1. Primijenjene tehnike i pokrivenost (Code Coverage)
 
-| Tehnika testiranja | Primjenjiva? (Da/Ne) | Obrazloženje (ako nije primjenjiva) |Naziv unit test metoda u kodu |
+| Tehnika testiranja | Primjenjiva? (Da/Ne) | Obrazloženje (ako nije primjenjiva) | Naziv unit test metoda u kodu |
 | :--- | :---: | :--- | :---: |
-| **Statement coverage** | `[Da/Ne]` | `[npr. /]` |  
-| **Branch (Decision) coverage** | `[Da/Ne]` | `[npr. /]` |  |
-| **Condition coverage** | `[Da/Ne]` | `[npr. Nema složenih uslova ili primijenjeno]` | |
-| **MCDC coverage** | `[Da/Ne]` | `[npr. Nema složenih uslova ili primijenjeno]` | |
-| **Loop coverage** | `[Da/Ne]` | `[npr. Nema petlji]` | |
-| **Data flow coverage** | `[Da/Ne]` | `[npr. Nema složenih uslova ili primijenjeno]` | |
-| **Path coverage** | `[Da/Ne]` | `[npr. Beskonačan broj puteva zbog petlje]` |  |
+| **Statement coverage** | `[Da]` | `[/]` | `Index_PraznaLista_VracaPraznuStatistiku`, `Index_NeispravanRaspon_VracaViewSaGreskom`, `Index_DatumUProslosti_VracaViewSaGreskom`, `Index_DatumskiFilteri_VracaView`, `Index_FilterSporta_VracaPraznuListu`, `Index_JedanTermin_RacunaStatistiku`, `Index_KombinovaniFilteri_VracaFiltriraneTermine` |
+| **Branch (Decision) coverage** | `[Da]` | `[/]` | `Index_PraznaLista_VracaPraznuStatistiku`, `Index_NeispravanRaspon_VracaViewSaGreskom`, `Index_DatumUProslosti_VracaViewSaGreskom`, `Index_OstaleUloge_VracaPraznuStatistiku`, `Index_DatumskiFilteri_VracaView`, `Index_FilterSporta_VracaPraznuListu`, `Index_JedanTermin_RacunaStatistiku`, `Index_PrivilegovanaUlogaDatumUProslosti_VracaView`, `Index_KorisnikDatumUBuducnosti_VracaView`, `Index_RazliciteUloge_FiltriraTermine` |
+| **Condition coverage** | `[Da]` | `[/]` | `Index_NeispravanRaspon_VracaViewSaGreskom`, `Index_DatumUProslosti_VracaViewSaGreskom`, `Index_OstaleUloge_VracaPraznuStatistiku`, `Index_DatumskiFilteri_VracaView`, `Index_FilterSporta_VracaPraznuListu`, `Index_PrivilegovanaUlogaDatumUProslosti_VracaView`, `Index_KorisnikDatumUBuducnosti_VracaView`, `Index_RazliciteUloge_FiltriraTermine`, `Index_KombinovaniFilteri_VracaFiltriraneTermine` |
+| **MCDC coverage** | `[Da (djelimično)]` | `[Potpuni MC/DC prve složene odluke nije ostvariv zbog međusobne zavisnosti uslova koji provjeravaju postojanje i redoslijed datuma, čime je onemogućeno dokazivanje nezavisnog utjecaja prva dva uslova.]` | `Index_PraznaLista_VracaPraznuStatistiku`, `Index_NeispravanRaspon_VracaViewSaGreskom`, `Index_DatumskiFilteri_VracaView`, `Index_DatumUProslosti_VracaViewSaGreskom`, `Index_OstaleUloge_VracaPraznuStatistiku`, `Index_PrivilegovanaUlogaDatumUProslosti_VracaView`, `Index_KorisnikDatumUBuducnosti_VracaView`, `Index_RazliciteUloge_FiltriraTermine` |
+| **Loop coverage** | `[Da]` | `[Testirane su 0, 1, 2 i 5 iteracija. Maksimalan broj iteracija nije definisan, pa slučajevi n-1, n i n+1 nisu testirani.]` | `Index_PraznaLista_VracaPraznuStatistiku`, `Index_JedanTermin_RacunaStatistiku`, `Index_DvaSlobodnaTermina_RacunaStatistiku`, `Index_RazliciteUloge_FiltriraTermine` |
+| **Data flow coverage** | `[Da]` | `[/]` | `Index_PraznaLista_VracaPraznuStatistiku`, `Index_JedanTermin_RacunaStatistiku`, `Index_DvaSlobodnaTermina_RacunaStatistiku`, `Index_RazliciteUloge_FiltriraTermine`, `Index_KombinovaniFilteri_VracaFiltriraneTermine` |
+| **Path coverage** | `[Da (djelimično)]` | `[Broj puteva je neograničen zbog petlji, pa su testirane izvodljive osnovne putanje P1-P13, dok su P14-P17 neizvodljive.]` | `Index_PraznaLista_VracaPraznuStatistiku`, `Index_NeispravanRaspon_VracaViewSaGreskom`, `Index_DatumUProslosti_VracaViewSaGreskom`, `Index_OstaleUloge_VracaPraznuStatistiku`, `Index_DatumskiFilteri_VracaView`, `Index_FilterSporta_VracaPraznuListu`, `Index_JedanTermin_RacunaStatistiku`, `Index_DvaSlobodnaTermina_RacunaStatistiku` |
 
 ### 2.2. Dizajnirani testni slučajevi (Pregled)
 
 | ID testa | Naziv unit test metode u kodu | Ulazni parametri | Očekivani izlaz / ponašanje | Koju granu / putanju pokriva (čvorovi sa CFG-a) |
 | :--- | :--- | :--- | :--- | :--- |
-| **TC-01** | `NazivTesta_1` | `[ulaz]` | `[izlaz]` | `[npr. 1 -> 2 -> 4 -> 8]` |
-| **TC-02** | `NazivTesta_2` | `[ulaz]` | `[izlaz]` | `[npr. 1 -> 2 -> 3 -> 5 -> 8]` |
-| **TC-03** | `[...]` | `[...]` | `[...]` | `[...]` |
-
+| **TC-01** | `Index_PraznaLista_VracaPraznuStatistiku` | `Administrator, bez filtera, prazna baza` | `Prazna lista, 0 slobodnih, 0 zauzetih, prosjek null` | `1-2-5-11-12-15-17-19-21-22-26-27-29-30-32-33` |
+| **TC-02** | `Index_NeispravanRaspon_VracaViewSaGreskom` | `Administrator, datumOd=danas+5, datumDo=danas+2` | `Prazna lista, greška neispravnog raspona` | `1-2-3-4-7-33` |
+| **TC-03** | `Index_DatumUProslosti_VracaViewSaGreskom` | `Korisnik, datumOd=danas-2, datumDo=null` | `Prazna lista, greška pretrage u prošlosti` | `1-2-3-5-6-8-10-33` |
+| **TC-04** | `Index_DatumUProslosti_VracaViewSaGreskom` | `Korisnik, datumOd=null, datumDo=danas-2` | `Prazna lista, greška pretrage u prošlosti` | `1-2-5-6-8-9-10-33` |
+| **TC-05** | `Index_OstaleUloge_VracaPraznuStatistiku` | `Radnik, bez filtera, prazna baza` | `Prazna lista, 0 slobodnih, 0 zauzetih, prosjek null` | `1-2-5-6-11-12-13-15-17-19-21-22-26-27-29-30-32-33` |
+| **TC-06** | `Index_OstaleUloge_VracaPraznuStatistiku` | `Korisnik, bez filtera, prazna baza` | `Prazna lista, 0 slobodnih, 0 zauzetih, prosjek null` | `1-2-5-6-8-9-11-12-13-14-15-17-19-21-22-26-27-29-30-32-33` |
+| **TC-07** | `Index_DatumskiFilteri_VracaView` | `Administrator, datumOd=danas+2, datumDo=null` | `Prazna lista, ModelState validan, ViewBag.DatumOd postavljen, DatumDo=null` | `1-2-3-5-11-12-15-16-17-19-21-22-26-27-29-30-32-33` |
+| **TC-08** | `Index_DatumskiFilteri_VracaView` | `Administrator, datumOd=null, datumDo=danas+5` | `Prazna lista, ModelState validan, ViewBag.DatumDo postavljen, DatumOd=null` | `1-2-5-11-12-15-17-18-19-21-22-26-27-29-30-32-33` |
+| **TC-09** | `Index_DatumskiFilteri_VracaView` | `Administrator, datumOd=danas+2, datumDo=danas+5` | `Prazna lista, ModelState validan, oba datuma postavljena u ViewBag` | `1-2-3-4-5-11-12-15-16-17-18-19-21-22-26-27-29-30-32-33` |
+| **TC-10** | `Index_FilterSporta_VracaPraznuListu` | `Administrator, sport=FUDBAL, termin za TENIS` | `Prazna lista, ViewBag.Sport=FUDBAL` | `1-2-5-11-12-15-17-19-20-21-22-26-27-29-30-32-33` |
+| **TC-11** | `Index_JedanTermin_RacunaStatistiku` | `Administrator, rezervisan=false, cijena=20` | `1 slobodan, 0 zauzetih, prosjek 20` | `1-2-5-11-12-15-17-19-21-22-23-25-22-26-27-28-27-29-30-31-32-33` |
+| **TC-12** | `Index_JedanTermin_RacunaStatistiku` | `Administrator, rezervisan=true, cijena=20` | `0 slobodnih, 1 zauzet, prosjek 20` | `1-2-5-11-12-15-17-19-21-22-23-24-22-26-27-28-27-29-30-31-32-33` |
+| **TC-13** | `Index_DvaSlobodnaTermina_RacunaStatistiku` | `Administrator, 2 slobodna termina, cijene 10 i 30` | `2 slobodna, 0 zauzetih, prosjek 20` | `1-2-5-11-12-15-17-19-21-22-(23-25-22)x2-26-27-(28-27)x2-29-30-31-32-33` |
+| **TC-14** | `Index_PrivilegovanaUlogaDatumUProslosti_VracaView` | `Administrator, datumOd=danas-2` | `Prazna lista, ModelState validan` | `1-2-3-5-11-12-15-16-17-19-21-22-26-27-29-30-32-33` |
+| **TC-15** | `Index_PrivilegovanaUlogaDatumUProslosti_VracaView` | `Radnik, datumOd=danas-2` | `Prazna lista, ModelState validan` | `1-2-3-5-6-11-12-13-15-16-17-19-21-22-26-27-29-30-32-33` |
+| **TC-16** | `Index_KorisnikDatumUBuducnosti_VracaView` | `Korisnik, datumOd=danas+2, datumDo=null` | `Prazna lista, ModelState validan` | `1-2-3-5-6-8-9-11-12-13-14-15-16-17-19-21-22-26-27-29-30-32-33` |
+| **TC-17** | `Index_KorisnikDatumUBuducnosti_VracaView` | `Korisnik, datumOd=null, datumDo=danas+2` | `Prazna lista, ModelState validan` | `1-2-5-6-8-9-11-12-13-14-15-17-18-19-21-22-26-27-29-30-32-33` |
+| **TC-18** | `Index_RazliciteUloge_FiltriraTermine` | `Administrator, 5 termina, bez filtera` | `5 sortiranih termina, 3 slobodna, 2 zauzeta, prosjek 32` | `1-2-5-11-12-15-17-19-21-22-23-25-22-(23-24-22)x2-(23-25-22)x2-26-27-(28-27)x5-29-30-31-32-33` |
+| **TC-19** | `Index_RazliciteUloge_FiltriraTermine` | `Radnik, 5 termina, bez filtera` | `5 sortiranih termina, 3 slobodna, 2 zauzeta, prosjek 32` | `1-2-5-6-11-12-13-15-17-19-21-22-23-25-22-(23-24-22)x2-(23-25-22)x2-26-27-(28-27)x5-29-30-31-32-33` |
+| **TC-20** | `Index_RazliciteUloge_FiltriraTermine` | `Korisnik, 5 termina, bez filtera` | `2 slobodna buduća termina, 0 zauzetih, prosjek 35` | `1-2-5-6-8-9-11-12-13-14-15-17-19-21-22-(23-25-22)x2-26-27-(28-27)x2-29-30-31-32-33` |
+| **TC-21** | `Index_KombinovaniFilteri_VracaFiltriraneTermine` | `Administrator, datumOd=danas+2, datumDo=danas+4, sport=FUDBAL, 5 termina` | `2 filtrirana i sortirana termina, 1 slobodan, 1 zauzet, prosjek 20` | `1-2-3-4-5-11-12-15-16-17-18-19-20-21-22-23-25-22-23-24-22-26-27-(28-27)x2-29-30-31-32-33` |
 ### 2.3. Dokaz izvršavanja i pokrivenosti
- **Screenshot Test Runner-a i Code Coverage alata:**
-  `(slika)`
+ **Screenshot Test Runner-a:**
+
+![Test Runner](dodatak_izvjestaju/Daris_Maksumic/TestRunner.png)
+
+**Screenshot Code Coverage alata:**
+
+![Code Coverage](dodatak_izvjestaju/Daris_Maksumic/CodeCoverage.png)
 
 ---
 
