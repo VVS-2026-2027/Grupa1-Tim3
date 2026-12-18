@@ -131,7 +131,7 @@ Originalna metoda nije sadržavala  petlje ni algoritme preračunavanja, iako je
 
 ### 3.2. Diskusija (Performanse vs. Kvalitet koda)
  **Git commit hash sa implementiranim promjenama:** `[efcc35c]`
- **Kratka analiza (maksimalno 4 rečenice):** `[Primijenjene tehnike code tuninga nisu dovele do dosljednog poboljšanja vremena izvršavanja, dok je alocirana memorija ostala nepromijenjena. Najkraće prosječno vrijeme izvršavanja ostvareno je eliminacijom dijelova izraza. Ciklomatska kompleksnost smanjena je sa 20 na 18 uklanjanjem jedne petlje i ponovljenog logičkog izraza. Indeks održavanja privremeno je porastao na 42, ali se nakon posljednje optimizacije vratio na početnu vrijednost 41.]`
+ **Kratka analiza (maksimalno 4 rečenice):** `[Primijenjene tehnike code tuninga nisu dovele do dosljednog poboljšanja vremena izvršavanja, dok je alocirana memorija ostala nepromijenjena. Najkraće prosječno vrijeme izvršavanja ostvareno je eliminacijom dijelova izraza, dok trošak EF Core upita i učitavanja podataka može zasjeniti efekat pojedinačnih optimizacija. Ciklomatska kompleksnost smanjena je sa 20 na 18 uklanjanjem jedne petlje i ponovljenog logičkog izraza. Indeks održavanja privremeno je porastao na 42, ali se nakon posljednje optimizacije vratio na početnu vrijednost 41.]`
 
 ---
 
@@ -143,10 +143,9 @@ Originalna metoda nije sadržavala  petlje ni algoritme preračunavanja, iako je
 
 | Redni br. | Naziv refaktoring tehnike | Stavka iz checkliste (Predavanje 8-1) | Kratki opis promjene u kodu |
 | :---: | :--- | :--- | :--- |
-| **1.** | `[Extract a routine]` | `[Routine Level Refactorings – Extract a routine]` | `[Filtriranje termina i računanje statistike izdvojeni su u zasebne privatne metode FiltrirajTermine() i PostaviStatistiku().]` |
+| **1.** | `[Extract a routine]` | `[Routine Level Refactorings – Extract a routine]` | `[Filtriranje termina, računanje statistike i obrada grešaka izdvojeni su u zasebne privatne metode FiltrirajTermine(), PostaviStatistiku() i VratiGresku().]` |
 | **2.** | `[Move a complex boolean expression into a well-named boolean function]` | `[Statement Level Refactorings – Move a complex boolean expression into a well-named boolean function]` | `[Provjera korisničkih uloga izdvojena je u metodu JeObicniKorisnik().]` |
 | **3.** | `[Rename a variable with a clearer or more informative name]` | `[Data Level Refactorings – Rename a variable with a clearer or more informative name]` | `[Varijable uloga, termini i lista preimenovane su u obicniKorisnik, terminiUpit i filtriraniTermini.]` |
-| **4.** | `[Consolidate duplicate conditional fragments]` | `[Statement Level Refactorings – Consolidate fragments that are duplicated within different parts of a conditional]` | `[Zajednički kod za evidentiranje greške i vraćanje prazne liste objedinjen je u metodi VratiGresku().]` |
 
 ### 4.2. Poređenje metrika (Poslije tuninga vs. Poslije refaktoringa)
 

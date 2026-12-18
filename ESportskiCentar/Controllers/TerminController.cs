@@ -17,6 +17,7 @@ namespace ESportskiCentar.Controllers
         {
             _context = context;
         }
+        // CODE TUNING: FAZA 0 - Baseline
         public async Task<IActionResult> Index(DateTime? datumOd, DateTime? datumDo, Sport? sport)
         {
             if (datumOd.HasValue && datumDo.HasValue && datumDo < datumOd)
@@ -85,6 +86,7 @@ namespace ESportskiCentar.Controllers
 
             return View(lista);
         }
+        // CODE TUNING: FAZA 1 - Tuning petlji: Jamming
         public async Task<IActionResult> Index1(DateTime? datumOd, DateTime? datumDo, Sport? sport)
         {
             if (datumOd.HasValue && datumDo.HasValue && datumDo < datumOd)
@@ -151,6 +153,7 @@ namespace ESportskiCentar.Controllers
 
             return View(lista);
         }
+        // CODE TUNING: FAZA 2 - Tuning izraza: Eliminacija dijelova izraza
         public async Task<IActionResult> Index2(DateTime? datumOd, DateTime? datumDo, Sport? sport)
         {
             if (datumOd.HasValue && datumDo.HasValue && datumDo < datumOd)
@@ -217,6 +220,7 @@ namespace ESportskiCentar.Controllers
 
             return View(lista);
         }
+        // CODE TUNING: FAZA 3 - Tuning petlji: Minimiziranje rada unutar petlje
         public async Task<IActionResult> Index3(DateTime? datumOd, DateTime? datumDo, Sport? sport)
         {
             if (datumOd.HasValue && datumDo.HasValue && datumDo < datumOd)
@@ -282,13 +286,14 @@ namespace ESportskiCentar.Controllers
 
             return View(lista);
         }
+        // REFAKTORING: Finalna verzija metode nakon Code Tuninga
         public async Task<IActionResult> IndexRefaktorisani(DateTime? datumOd, DateTime? datumDo, Sport? sport)
         {
             if (datumOd.HasValue && datumDo.HasValue && datumDo < datumOd)
             {
                 return VratiGresku("Datum kraja ne može biti prije datuma početka!");
             }
-
+            // REFAKTORING: Rename a variable with a clearer or more informative name
             bool obicniKorisnik = JeObicniKorisnik();
 
             if (obicniKorisnik && (datumOd < VrijemeHelper.SadaLokalno()
@@ -310,6 +315,7 @@ namespace ESportskiCentar.Controllers
 
             return View(filtriraniTermini);
         }
+        // REFAKTORING: Extract a routine
         private IQueryable<Termin> FiltrirajTermine(
     DateTime? datumOd, DateTime? datumDo,
     Sport? sport, bool obicniKorisnik)
@@ -359,12 +365,14 @@ namespace ESportskiCentar.Controllers
             ViewBag.BrojZauzetih = brojZauzetih;
             ViewBag.ProsjecnaCijena = prosjecnaCijena;
         }
+        // REFAKTORING: Move a complex boolean expression into a well-named boolean function
         private bool JeObicniKorisnik()
         {
             return !User.IsInRole("Administrator")
                    && !User.IsInRole("Radnik");
 
         }
+        // REFAKTORING: Extract a routine
         private IActionResult VratiGresku(string poruka)
         {
             ModelState.AddModelError(string.Empty, poruka);
