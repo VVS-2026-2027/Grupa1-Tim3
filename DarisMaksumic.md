@@ -125,8 +125,8 @@ Originalna metoda nije sadržavala  petlje ni algoritme preračunavanja, iako je
 | Faza / Tehnika tuninga | Git Commit Hash | Opis izmjene (1 rečenica) | Vrijeme izvršavanja ($\mu s$ / $ms$) | Alocirana memorija (B / KB) | McCabe ($V(G)$) | Indeks održavanja (MI) |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: |
 | **0. Baseline (prije tuninga)** | `[06e4310]` | Početno stanje metode | `[1,397 ms]` | `[ 2,04 MB]` | `[20]` | `[41]` |
-| **1. [Jamming]** | `[hash]` | `[Dvije foreach petlje koje prolaze kroz istu listu spojene su u jednu petlju koja istovremeno računa broj slobodnih i zauzetih termina te ukupnu cijenu termina.]` | `[982,7 µs]` | `[2,04 MB]` | `[19]` | `[42]` |
-| **2. [Naziv tehnike 2]** | `[hash]` | `[šta je urađeno]` | `[vrijeme]` | `[memorija]` | `[broj]` | `[broj]` |
+| **1. [Jamming]** | `[4c4b4b7]` | `[Dvije foreach petlje koje prolaze kroz istu listu spojene su u jednu petlju koja istovremeno računa broj slobodnih i zauzetih termina te ukupnu cijenu termina.]` | `[982,7 µs]` | `[2,04 MB]` | `[19]` | `[42]` |
+| **2. [Eliminacija dijelova izraza]** | `[hash]` | `[Ponovljena provjera korisničkih uloga izračunata je jednom i spremljena u logičku varijablu.]` | `[1,008 ms]` | `[2,04 MB]` | `[18]` | `[42]` |
 | **3. [Naziv tehnike 3]** | `[hash]` | `[šta je urađeno]` | `[vrijeme]` | `[memorija]` | `[broj]` | `[broj]` |
 
 ### 3.2. Diskusija (Performanse vs. Kvalitet koda)
