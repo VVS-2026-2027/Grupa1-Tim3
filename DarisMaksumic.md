@@ -137,26 +137,25 @@ Originalna metoda nije sadržavala  petlje ni algoritme preračunavanja, iako je
 
 ## 4. Refaktoring
 
- **Finalni Git commit hash (nakon refaktoringa):** `[unijeti hash]`
+ **Finalni Git commit hash (nakon refaktoringa):** `[50aa990]`
 
 ### 4.1. Pregled refaktoring koraka po checklisti
 
 | Redni br. | Naziv refaktoring tehnike | Stavka iz checkliste (Predavanje 8-1) | Kratki opis promjene u kodu |
 | :---: | :--- | :--- | :--- |
-| **1.** | `[npr. Extract Method]` | `[npr. Stavka 4 - Preduga metoda]` | `[Izdvojen blok za validaciju u zasebnu metodu]` |
-| **2.** | `[npr. Replace Magic Number]` | `[npr. Stavka 12 - Magični brojevi]` | `[Uvedene konstante za koeficijente]` |
-| **3.** | `[...]` | `[...]` | `[...]` |
+| **1.** | `[Extract a routine]` | `[Routine Level Refactorings – Extract a routine]` | `[Filtriranje termina i računanje statistike izdvojeni su u zasebne privatne metode FiltrirajTermine() i PostaviStatistiku().]` |
+| **2.** | `[Move a complex boolean expression into a well-named boolean function]` | `[Statement Level Refactorings – Move a complex boolean expression into a well-named boolean function]` | `[Provjera korisničkih uloga izdvojena je u metodu JeObicniKorisnik().]` |
+| **3.** | `[Rename a variable with a clearer or more informative name]` | `[Data Level Refactorings – Rename a variable with a clearer or more informative name]` | `[Varijable uloga, termini i lista preimenovane su u obicniKorisnik, terminiUpit i filtriraniTermini.]` |
+| **4.** | `[Consolidate duplicate conditional fragments]` | `[Statement Level Refactorings – Consolidate fragments that are duplicated within different parts of a conditional]` | `[Zajednički kod za evidentiranje greške i vraćanje prazne liste objedinjen je u metodi VratiGresku().]` |
 
 ### 4.2. Poređenje metrika (Poslije tuninga vs. Poslije refaktoringa)
 
 | Metrika (Code Metrics) | Poslije Code Tuninga (Faza 3) | Poslije Refaktoringa (Faza 4) | Promjena ($\Delta$) |
 | :--- | :---: | :---: | :---: |
-| **Ciklomatska kompleksnost ($V(G)$)** | `[broj]` | `[broj]` | `[npr. -4]` |
-| **Broj linija koda (LOC)** | `[broj]` | `[broj]` | `[npr. -12]` |
-| **Indeks održavanja (MI)** | `[broj]` | `[broj]` | `[npr. +15]` |
-
+| **Ciklomatska kompleksnost ($V(G)$)** | `[18]` | `[9]` | `[-9]` |
+| **Broj linija koda (LOC)** | `[65]` | `[28]` | `[-37]` |
+| **Indeks održavanja (MI)** | `[41]` | `[56]` | `[+15]` |
  **Screenshot finalnog stanja Code Metrics alata:**
-  `(slika)`
-
+![Final Code Metrics](dodatak_izvjestaju/Daris_Maksumic/finalCodeMetrics.png)
 ### 4.3. Zaključak o refaktoringu
- **Kratka analiza (maksimalno 3 rečenice):** `[Kako je refaktoring utjecao na čitljivost i metrike?]`
+ **Kratka analiza (maksimalno 3 rečenice):** `[ Refaktoringom je metoda podijeljena na manje, jasno definisane cjeline, čime su poboljšane njena čitljivost, održivost i testabilnost te smanjeno dupliranje koda. Ciklomatska kompleksnost glavne metode smanjena je sa 18 na 9, broj linija koda sa 65 na 28, a indeks održavanja povećan je sa 41 na 56. Uspješnim izvršavanjem svih 21 prethodno definisanih unit testova potvrđeno je da je funkcionalnost obuhvaćena testovima ostala nepromijenjena, što predstavlja osnovni cilj refaktoringa.]`

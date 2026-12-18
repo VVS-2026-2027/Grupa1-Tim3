@@ -17,7 +17,6 @@ namespace ESportskiCentar.Controllers
         {
             _context = context;
         }
-
         public async Task<IActionResult> Index(DateTime? datumOd, DateTime? datumDo, Sport? sport)
         {
             if (datumOd.HasValue && datumDo.HasValue && datumDo < datumOd)
@@ -282,6 +281,94 @@ namespace ESportskiCentar.Controllers
             ViewBag.ProsjecnaCijena = prosjecnaCijena;
 
             return View(lista);
+        }
+        public async Task<IActionResult> IndexRefaktorisani(DateTime? datumOd, DateTime? datumDo, Sport? sport)
+        {
+            if (datumOd.HasValue && datumDo.HasValue && datumDo < datumOd)
+            {
+                return VratiGresku("Datum kraja ne može biti prije datuma početka!");
+            }
+
+            bool obicniKorisnik = JeObicniKorisnik();
+
+            if (obicniKorisnik && (datumOd < VrijemeHelper.SadaLokalno()
+                               || datumDo < VrijemeHelper.SadaLokalno()))
+            {
+                return VratiGresku("Ne možete tražiti termine u prošlosti!");
+            }
+
+            var terminiUpit = FiltrirajTermine(
+       datumOd, datumDo, sport, obicniKorisnik);
+
+            ViewBag.DatumOd = datumOd?.ToString("yyyy-MM-dd");
+            ViewBag.DatumDo = datumDo?.ToString("yyyy-MM-dd");
+            ViewBag.Sport = sport;
+            var filtriraniTermini = await terminiUpit.OrderBy(t => t.datum).ToListAsync();
+
+
+            PostaviStatistiku(filtriraniTermini);
+
+            return View(filtriraniTermini);
+        }
+        private IQueryable<Termin> FiltrirajTermine(
+    DateTime? datumOd, DateTime? datumDo,
+    Sport? sport, bool obicniKorisnik)
+        {
+            var terminiUpit = _context.Termini
+                .Include(t => t.Teren)
+                .AsQueryable();
+
+            if (obicniKorisnik)
+                terminiUpit = terminiUpit.Where(t => !t.rezervisan
+                    && t.datum > VrijemeHelper.SadaLokalno());
+
+            if (datumOd.HasValue)
+                terminiUpit = terminiUpit.Where(t => t.datum.Date >= datumOd.Value.Date);
+
+            if (datumDo.HasValue)
+                terminiUpit = terminiUpit.Where(t => t.datum.Date <= datumDo.Value.Date);
+
+            if (sport.HasValue)
+                terminiUpit = terminiUpit.Where(t => t.Teren.sport == sport.Value);
+
+            return terminiUpit;
+        }
+        private void PostaviStatistiku(List<Termin> lista)
+        {
+            int brojZauzetih = 0;
+            double ukupnaCijena = 0;
+
+            foreach (var termin in lista)
+            {
+                if (termin.rezervisan)
+                    brojZauzetih++;
+
+                ukupnaCijena += termin.cijena;
+            }
+
+            int brojSlobodnih = lista.Count - brojZauzetih;
+
+            double? prosjecnaCijena = null;
+
+            if (lista.Count > 0)
+            {
+                prosjecnaCijena = ukupnaCijena / lista.Count;
+            }
+
+            ViewBag.BrojSlobodnih = brojSlobodnih;
+            ViewBag.BrojZauzetih = brojZauzetih;
+            ViewBag.ProsjecnaCijena = prosjecnaCijena;
+        }
+        private bool JeObicniKorisnik()
+        {
+            return !User.IsInRole("Administrator")
+                   && !User.IsInRole("Radnik");
+
+        }
+        private IActionResult VratiGresku(string poruka)
+        {
+            ModelState.AddModelError(string.Empty, poruka);
+            return View(new List<Termin>());
         }
         public async Task<IActionResult> Details(int? id)
         {
