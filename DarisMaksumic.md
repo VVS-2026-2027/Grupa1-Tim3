@@ -28,9 +28,11 @@ Originalna metoda nije sadržavala  petlje ni algoritme preračunavanja, iako je
 | **Dubina nasljeđivanja / Coupling** | - | `[23]` | - |
 
 ### 1.2. Kontrolni graf i IDE Code Metrics
-* **Rukom nacrtan kontrolni graf (CFG):** 
-  *(slika)*
-* **Screenshot IDE Code Metrics alata:**
+* **Rukom nacrtan kontrolni graf (CFG):**
+
+  ![Kontrolni graf - prvi dio](dodatak_izvjestaju/Daris_Maksumic/KontrolniGraf1.jpg)
+
+  ![Kontrolni graf - drugi dio](dodatak_izvjestaju/Daris_Maksumic/KontrolniGraf2.jpg)
  ![Code Metrics](dodatak_izvjestaju/Daris_Maksumic/CodeMetrics.png)
 * **Raspisane putanje u kontrolnom grafu:**
 
