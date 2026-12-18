@@ -70,7 +70,15 @@ public class TerminControllerIndexBenchmarks
 
         await _kontroler.Index(null, null, null);
     }
+    [Benchmark]
+    public async Task Index1()
+    {
+        _context.ChangeTracker.Clear();
+        _kontroler.ModelState.Clear();
+        _kontroler.ViewData.Clear();
 
+        await _kontroler.Index1(null, null, null);
+    }
     [GlobalCleanup]
     public void Cleanup()
     {
