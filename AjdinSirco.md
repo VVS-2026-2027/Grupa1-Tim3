@@ -107,7 +107,7 @@ Izvorna logika izvještaja (`IzvjestajController.Create`) imala je ciklomatsku k
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: |
 | **0. Baseline (prije tuninga)** | `57e6976` | Početno stanje metode | `5.385 us` | `3.29 KB` | `15` | `48` |
 | **1. Spajanje petlji (loop jamming)** `IzracunajStatistiku2` | `b2884f5` | `Dvije petlje preko iste liste spojene u jednu, provjera opsega radi se jednom.` | `4.783 us` | `3.29 KB` | `12` | `50` |
-| **2. [Naziv tehnike 2]** | `[hash]` | `[šta je urađeno]` | `[vrijeme]` | `[memorija]` | `[broj]` | `[broj]` |
+|**2. Minimiziranje rada unutar petlje** `IzracunajStatistiku3`| `[hash]` | `datumOd.Date` i `datumDo.Date` izvučeni iz petlje, ponovljeni podizrazi keširani u lokalne varijable, `TryGetValue` umjesto `ContainsKey` + indeksera.  | `4.718 us` | `3.29 KB` | `11` | `47` |
 | **3. [Naziv tehnike 3]** | `[hash]` | `[šta je urađeno]` | `[vrijeme]` | `[memorija]` | `[broj]` | `[broj]` |
 
 ### 3.2. Diskusija (Performanse vs. Kvalitet koda)
