@@ -43,15 +43,16 @@ namespace ESportskiCentar.Controllers
                 .Where(r => r.vrijemeRezervacije.Date >= datumOd.Date &&
                             r.vrijemeRezervacije.Date <= datumDo.Date)
                 .ToListAsync();
-
+            //Projekat 2: obračun je izdvojen u IzvjestajStatistika
+            var statistika = IzvjestajStatistika.IzracunajStatistiku(rezervacije,datumOd,datumDo);
             // POPRAVKA: Sve se automatski popunjava.
             var izvjestaj = new Izvjestaj
             {
                 datumOd = datumOd,
                 datumDo = datumDo,
                 datumGenerisanja = VrijemeHelper.SadaLokalno(),
-                ukupnoRezervacija = rezervacije.Count,
-                ukupnaZarada = rezervacije.Sum(r => r.konacnaCijena),
+                ukupnoRezervacija = statistika.UkupnoRezervacija,
+                ukupnaZarada = statistika.UkupnaZarada,
                 korisnikID = prijavljeniKorisnikId
             };
 
