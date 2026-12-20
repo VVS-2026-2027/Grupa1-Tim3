@@ -108,7 +108,7 @@ Izvorna logika izvještaja (`IzvjestajController.Create`) imala je ciklomatsku k
 | **0. Baseline (prije tuninga)** | `57e6976` | Početno stanje metode | `5.385 us` | `3.29 KB` | `15` | `48` |
 | **1. Spajanje petlji (loop jamming)** `IzracunajStatistiku2` | `b2884f5` | `Dvije petlje preko iste liste spojene u jednu, provjera opsega radi se jednom.` | `4.783 us` | `3.29 KB` | `12` | `50` |
 | **2. Minimiziranje rada unutar petlje** `IzracunajStatistiku3`| `fd90be3` | `datumOd.Date` i `datumDo.Date` izvučeni iz petlje, ponovljeni podizrazi keširani u lokalne varijable, `TryGetValue` umjesto `ContainsKey` + indeksera.  | `3.669 us` | `3.29 KB` | `11` | `47` |
-| **3. Zamjena strukture podataka (lookup niz)** `IzracunajStatistiku4`| `[hash]` | `Dictionary<string,double>` i `enum.ToString()` u petlji zamijenjeni nizovima indeksiranim sa `(int)sport`; rječnik se pravi na kraju. | `767.8 ns` | `696 B` | `12` | `46` |
+| **3. Zamjena strukture podataka (lookup niz)** `IzracunajStatistiku4`| `6285048` | `Dictionary<string,double>` i `enum.ToString()` u petlji zamijenjeni nizovima indeksiranim sa `(int)sport`; rječnik se pravi na kraju. | `767.8 ns` | `696 B` | `12` | `46` |
 
 ### 3.2. Diskusija (Performanse vs. Kvalitet koda)
  **Git commit hash sa implementiranim promjenama:** `[unijeti hash]`

@@ -1,4 +1,5 @@
 ﻿using ESportskiCentar.Models;
+using System.Runtime.InteropServices;
 
 namespace ESportskiCentar.Helpers
 {
@@ -185,6 +186,65 @@ namespace ESportskiCentar.Helpers
 
             foreach (var r in rezervacije)
             {
+                DateTime datum = r.vrijemeRezervacije.Date;
+                if (datum < od || datum > doDatum)
+                    continue;
+
+                double cijena = r.konacnaCijena;
+                statistika.UkupnoRezervacija++;
+                statistika.UkupnaZarada += cijena;
+
+                if (r.status == Status.IZVRSENA)
+                    statistika.Izvrsenih++;
+                else
+                    statistika.NaCekanju++;
+
+                if (r.primjenjenPopust)
+                    statistika.SaPopustom++;
+
+                if (cijena > najskuplja)
+                    najskuplja = cijena;
+
+                Teren? teren = r.Termin?.Teren;
+                if (teren != null)
+                {
+                    int idx = (int)teren.sport;
+                    if ((uint)idx < (uint)BrojSportova)
+                    {
+                        zaradaSport[idx] += cijena;
+                        imaSport[idx] = true;
+                    }
+                }
+            }
+
+            if (statistika.UkupnoRezervacija == 0)
+                return statistika;
+
+            statistika.NajskupljaCijena = najskuplja;
+            statistika.ProsjecnaCijena = Math.Round(statistika.UkupnaZarada / statistika.UkupnoRezervacija, 2);
+            statistika.ZaradaPoSportu = KreirajRjecnik(zaradaSport, imaSport);
+            return statistika;
+        }
+
+        // TUNING 4: for petlja nad Span<T> (CollectionsMarshal.AsSpan) umjesto
+        //           foreach nad List<T> (nema enumeratora, nema provjere verzije liste)
+        public static StatistikaIzvjestaja IzracunajStatistiku5(
+            List<Rezervacija> rezervacije, DateTime datumOd, DateTime datumDo)
+        {
+            if (rezervacije == null)
+                throw new ArgumentNullException(nameof(rezervacije));
+
+            var statistika = new StatistikaIzvjestaja();
+            double najskuplja = double.MinValue;
+            var zaradaSport = new double[BrojSportova];
+            var imaSport = new bool[BrojSportova];
+            DateTime od = datumOd.Date;
+            DateTime doDatum = datumDo.Date;
+            Span<Rezervacija> span = CollectionsMarshal.AsSpan(rezervacije);
+
+            for (int i = 0; i < span.Length; i++)
+            {
+                Rezervacija r = span[i];
                 DateTime datum = r.vrijemeRezervacije.Date;
                 if (datum < od || datum > doDatum)
                     continue;
