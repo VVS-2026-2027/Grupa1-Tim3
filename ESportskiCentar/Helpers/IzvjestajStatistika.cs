@@ -164,5 +164,76 @@ namespace ESportskiCentar.Helpers
             statistika.ZaradaPoSportu = zaradaPoSportu;
             return statistika;
         }
+
+        // TUNING 3: zamjena Dictionary<string,double> + enum.ToString() nizovima
+        //           indeksiranim sa (int)enum (nema alokacije stringova, nema hashiranja)
+        private static readonly string[] ImenaSportova = Enum.GetNames<Sport>();
+        private static readonly int BrojSportova = ImenaSportova.Length;
+
+        public static StatistikaIzvjestaja IzracunajStatistiku4(
+            List<Rezervacija> rezervacije, DateTime datumOd, DateTime datumDo)
+        {
+            if (rezervacije == null)
+                throw new ArgumentNullException(nameof(rezervacije));
+
+            var statistika = new StatistikaIzvjestaja();
+            double najskuplja = double.MinValue;
+            var zaradaSport = new double[BrojSportova];
+            var imaSport = new bool[BrojSportova];
+            DateTime od = datumOd.Date;
+            DateTime doDatum = datumDo.Date;
+
+            foreach (var r in rezervacije)
+            {
+                DateTime datum = r.vrijemeRezervacije.Date;
+                if (datum < od || datum > doDatum)
+                    continue;
+
+                double cijena = r.konacnaCijena;
+                statistika.UkupnoRezervacija++;
+                statistika.UkupnaZarada += cijena;
+
+                if (r.status == Status.IZVRSENA)
+                    statistika.Izvrsenih++;
+                else
+                    statistika.NaCekanju++;
+
+                if (r.primjenjenPopust)
+                    statistika.SaPopustom++;
+
+                if (cijena > najskuplja)
+                    najskuplja = cijena;
+
+                Teren? teren = r.Termin?.Teren;
+                if (teren != null)
+                {
+                    int idx = (int)teren.sport;
+                    if ((uint)idx < (uint)BrojSportova)
+                    {
+                        zaradaSport[idx] += cijena;
+                        imaSport[idx] = true;
+                    }
+                }
+            }
+
+            if (statistika.UkupnoRezervacija == 0)
+                return statistika;
+
+            statistika.NajskupljaCijena = najskuplja;
+            statistika.ProsjecnaCijena = Math.Round(statistika.UkupnaZarada / statistika.UkupnoRezervacija, 2);
+            statistika.ZaradaPoSportu = KreirajRjecnik(zaradaSport, imaSport);
+            return statistika;
+        }
+
+        private static Dictionary<string, double> KreirajRjecnik(double[] zaradaSport, bool[] imaSport)
+        {
+            var rjecnik = new Dictionary<string, double>();
+            for (int i = 0; i < zaradaSport.Length; i++)
+            {
+                if (imaSport[i])
+                    rjecnik[ImenaSportova[i]] = zaradaSport[i];
+            }
+            return rjecnik;
+        }
     }
 }
