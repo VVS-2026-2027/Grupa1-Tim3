@@ -296,5 +296,11 @@ namespace ESportskiCentar.Tests
             Assert.AreEqual(30.0, rezultat.ZaradaPoSportu["FUDBAL"], 0.001);
             Assert.AreEqual(70.0, rezultat.ZaradaPoSportu["TENIS"], 0.001);
         }
+
+        [TestMethod]
+        public void PokreniMjerenje()
+        {
+            BenchmarkDotNet.Running.BenchmarkRunner.Run<IzvjestajStatistikaBenchmarks>();
+        }
     }
 }
