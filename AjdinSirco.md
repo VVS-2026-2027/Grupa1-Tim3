@@ -28,9 +28,9 @@ Izvorna logika izvještaja (`IzvjestajController.Create`) imala je ciklomatsku k
 
 ### 1.2. Kontrolni graf i IDE Code Metrics
 * **Rukom nacrtan kontrolni graf (CFG):** 
-  ![Kontrolni graf](dodatak_izvjestaju\Ajdin_Sirćo\KontrolniGraf.jpeg)
+  ![Kontrolni graf](dodatak_izvjestaju/Ajdin_Sirćo/KontrolniGraf.jpeg)
 * **Screenshot IDE Code Metrics alata:**
-  ![Code Metrics](dodatak_izvjestaju\Ajdin_Sirćo\CodeMetrics.png)
+  ![Code Metrics](dodatak_izvjestaju/Ajdin_Sirćo/CodeMetrics.png)
 * **Raspisane putanje u kontrolom grafu:** *(Iz nacrtanog kontrolnog grafa raspisati sve moguće putanje izvršenja koda na osnovu kojih će u nastavku biti kreirani testni slučajevi)*
 
 | Putanja | Opis | Redoslijed čvorova |
