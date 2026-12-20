@@ -119,26 +119,30 @@ Izvorna logika izvještaja (`IzvjestajController.Create`) imala je ciklomatsku k
 
 ## 4. Refaktoring
 
- **Finalni Git commit hash (nakon refaktoringa):** `[unijeti hash]`
+ **Finalni Git commit hash (nakon refaktoringa):** `36b552c`
 
 ### 4.1. Pregled refaktoring koraka po checklisti
 
 | Redni br. | Naziv refaktoring tehnike | Stavka iz checkliste (Predavanje 8-1) | Kratki opis promjene u kodu |
 | :---: | :--- | :--- | :--- |
-| **1.** | `[npr. Extract Method]` | `[npr. Stavka 4 - Preduga metoda]` | `[Izdvojen blok za validaciju u zasebnu metodu]` |
-| **2.** | `[npr. Replace Magic Number]` | `[npr. Stavka 12 - Magični brojevi]` | `[Uvedene konstante za koeficijente]` |
-| **3.** | `[...]` | `[...]` | `[...]` |
+| **1.** | Extract a routine | Routine Level Refactorings - Extract a routine | Izdvojene metode `DodajUUkupno`, `DodajZaraduZaSport`, `ZavrsiStatistiku` i `KreirajRjecnik`. |
+| **2.** | Move a complex boolean expression into a well-named boolean function | Statement Level Refactorings - Move a complex boolean expression into a well-named boolean function | Duplirani uslov opsega (`datum < od \|\| datum > do`, dvaput) zamijenjen funkcijom `JeUOpsegu`. |
+| **3.** | Replace a magic number with a named constant | Data Level Refactorings - Replace a magic number with a named constant | Broj decimala `2` zamijenjen konstantom `BrojDecimalaProsjeka`. |
+| **4.** | Return as soon as you know the answer | Statement Level Refactorings - Return as soon as you know the answer | Rani povratak u `DodajZaraduZaSport` (Teren `null` ili nevažeći indeks) i `ZavrsiStatistiku` (`Ukupno == 0`) umjesto ugniježđenih `if` blokova. |
+| **5.** | Substitute a simple algorithm for a complex algorithm | Routine Level Refactorings - Substitute a simple algorithm for a complex algorithm | Pomoćna promjenljiva `najskuplja = double.MinValue` zamijenjena jednostavnim pravilom `Ukupno == 1 \|\| cijena > Najskuplja` direktno u rezultatu. |
+| **6.** | Rename a variable | Data Level Refactorings - Rename a variable with a clearer or more informative name | `od`/`doDatum` → `pocetak`/`kraj`, `zaradaSport`, `imaSport`. |
+
 
 ### 4.2. Poređenje metrika (Poslije tuninga vs. Poslije refaktoringa)
 
 | Metrika (Code Metrics) | Poslije Code Tuninga (Faza 3) | Poslije Refaktoringa (Faza 4) | Promjena ($\Delta$) |
 | :--- | :---: | :---: | :---: |
-| **Ciklomatska kompleksnost ($V(G)$)** | `[broj]` | `[broj]` | `[npr. -4]` |
-| **Broj linija koda (LOC)** | `[broj]` | `[broj]` | `[npr. -12]` |
-| **Indeks održavanja (MI)** | `[broj]` | `[broj]` | `[npr. +15]` |
+| **Ciklomatska kompleksnost ($V(G)$)** | `12` | `3` | `-9` |
+| **Broj linija koda (LOC)** | `58` | `23` | `-35` |
+| **Indeks održavanja (MI)** | `45` | `60` | `+15` |
 
  **Screenshot finalnog stanja Code Metrics alata:**
-  `(slika)`
+  ![Final Code Metrics](dodatak_izvjestaju/Ajdin_Sirćo/FinalCodeMetrics.png)
 
 ### 4.3. Zaključak o refaktoringu
- **Kratka analiza (maksimalno 3 rečenice):** `[Kako je refaktoring utjecao na čitljivost i metrike?]`
+ **Kratka analiza (maksimalno 3 rečenice):** `Refaktoring je podjelom metode na manje cjeline sa jednom odgovornošću (JeUOpsegu, DodajUUkupno, DodajZaraduZaSport, ZavrsiStatistiku, KreirajRjecnik) smanjio ciklomatsku kompleksnost glavne metode sa 12 na 3, broj linija koda sa 58 na 23, a indeks održavanja povećao sa 45 na 60. Uvođenjem imenovane funkcije za uslov opsega, ranih povrataka i imenovane konstante uklonjena je duplirana logika i ugniježđena grananja, pa se tok metode čita kao niz jasno imenovanih koraka. Ukupna složenost nije nestala nego je raspoređena po malim metodama (svaka ima V(G) najviše 5), što je i poenta, jer se svaka može testirati i razumjeti zasebno, a performanse tuning verzije su zadržane, jer su zadržani nizovi umjesto rječnika.`
