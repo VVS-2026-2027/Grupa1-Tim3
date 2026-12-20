@@ -98,7 +98,7 @@ Izvorna logika izvještaja (`IzvjestajController.Create`) imala je ciklomatsku k
 
 ## 3. Code Tuning (Optimizacija performansi)
 
- **Alat korišten za mjerenje:** `[npr. BenchmarkDotNet / Stopwatch (navesti broj iteracija)]`
+ **Alat korišten za mjerenje:** `[BenchmarkDotNet]`
 
 
 ### 3.1. Pregled primijenjenih tehnika i rezultata mjerenja
@@ -109,10 +109,11 @@ Izvorna logika izvještaja (`IzvjestajController.Create`) imala je ciklomatsku k
 | **1. Spajanje petlji (loop jamming)** `IzracunajStatistiku2` | `b2884f5` | `Dvije petlje preko iste liste spojene u jednu, provjera opsega radi se jednom.` | `4.783 us` | `3.29 KB` | `12` | `50` |
 | **2. Minimiziranje rada unutar petlje** `IzracunajStatistiku3`| `fd90be3` | `datumOd.Date` i `datumDo.Date` izvučeni iz petlje, ponovljeni podizrazi keširani u lokalne varijable, `TryGetValue` umjesto `ContainsKey` + indeksera.  | `3.669 us` | `3.29 KB` | `11` | `47` |
 | **3. Zamjena strukture podataka (lookup niz)** `IzracunajStatistiku4`| `6285048` | `Dictionary<string,double>` i `enum.ToString()` u petlji zamijenjeni nizovima indeksiranim sa `(int)sport`; rječnik se pravi na kraju. | `767.8 ns` | `696 B` | `12` | `46` |
+| **4. `for` nad `Span<T>` umjesto `foreach` nad `List<T>`** `IzracunajStatistiku5` | `df0d555` | `CollectionsMarshal.AsSpan` i indeksirana petlja bez enumeratora. | `711.9 ns` | `696 B` | `12` | `45` |
 
 ### 3.2. Diskusija (Performanse vs. Kvalitet koda)
- **Git commit hash sa implementiranim promjenama:** `[unijeti hash]`
- **Kratka analiza (maksimalno 4 rečenice):** `[Prokomentarisati utjecaj tuninga na brzinu/memoriju i objasniti zašto je došlo do promjene McCabe metrike i Indeksa održavanja.]`
+ **Git commit hash sa implementiranim promjenama:** `df0d555`
+ **Kratka analiza (maksimalno 4 rečenice):** `Tuning je ubrzao metodu sa 5.385 μs na 711.9 ns, a alociranu memoriju smanjio sa 3.29 KB na 696 B. Najveći efekat dala je faza 3, jer se u petlji više ne prave stringovi niti traži po hash-u, dok su jamming i minimiziranje rada u petlji dali umjerenija ubrzanja uz nepromijenjenu memoriju, a prelazak na Span u fazi 4 dao je tek mali dodatni dobitak. McCabe je pao sa 15 na 12 u fazi 1 jer je uklonjena druga petlja i duplirana provjera opsega, a na 11 u fazi 2 jer su keširanje i TryGetValue uklonili jedno grananje, dok je u fazi 3 porastao na 12 zbog dodatne provjere granica indeksa niza. Indeks održavanja je porastao sa 48 na 50 u fazi 1 (manje koda i manje dupliranja), a zatim pao na 47, 46 i 45, jer tuning dodaje lokalne varijable i low-level konstrukcije koje povećavaju Halsteadov obim i smanjuju čitljivost.`
 
 ---
 
