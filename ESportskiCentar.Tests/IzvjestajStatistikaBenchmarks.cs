@@ -38,5 +38,8 @@ namespace ESportskiCentar.Tests
 
         [Benchmark(Baseline = true)]
         public StatistikaIzvjestaja IzracunajStatistiku() => IzvjestajStatistika.IzracunajStatistiku(_rezervacije, _od, _do);
+
+        [Benchmark]
+        public StatistikaIzvjestaja IzracunajStatistiku2() => IzvjestajStatistika.IzracunajStatistiku2(_rezervacije, _od, _do);
     }
 }
