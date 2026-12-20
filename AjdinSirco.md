@@ -58,31 +58,41 @@ Izvorna logika izvještaja (`IzvjestajController.Create`) imala je ciklomatsku k
 
 ## 2. White-box testiranje
 
- **Git commit hash sa implementiranim testovima:** `[unijeti hash]`
+ **Git commit hash sa implementiranim testovima:** `e1896c0`
 
 ### 2.1. Primijenjene tehnike i pokrivenost (Code Coverage)
-
-| Tehnika testiranja | Primjenjiva? (Da/Ne) | Obrazloženje (ako nije primjenjiva) |Naziv unit test metoda u kodu |
+| Tehnika testiranja | Primjenjiva? (Da/Ne) | Obrazloženje (ako nije primjenjiva) | Naziv unit test metoda u kodu |
 | :--- | :---: | :--- | :---: |
-| **Statement coverage** | `[Da/Ne]` | `[npr. /]` |  
-| **Branch (Decision) coverage** | `[Da/Ne]` | `[npr. /]` |  |
-| **Condition coverage** | `[Da/Ne]` | `[npr. Nema složenih uslova ili primijenjeno]` | |
-| **MCDC coverage** | `[Da/Ne]` | `[npr. Nema složenih uslova ili primijenjeno]` | |
-| **Loop coverage** | `[Da/Ne]` | `[npr. Nema petlji]` | |
-| **Data flow coverage** | `[Da/Ne]` | `[npr. Nema složenih uslova ili primijenjeno]` | |
-| **Path coverage** | `[Da/Ne]` | `[npr. Beskonačan broj puteva zbog petlje]` |  |
+| **Statement coverage** | `Da` | `/` | `IzracunajStatistiku_NullLista_BacaArgumentNullException`, `IzracunajStatistiku_PraznaLista_VracaPraznuStatistiku`, `IzracunajStatistiku_JednaVazecaIzvrsenaBezPopusta_RacunaStatistiku`, `IzracunajStatistiku_VazecaNaCekanju_BrojiNaCekanju`, `IzracunajStatistiku_VazecaSaPopustom_BrojiPopust`, `IzracunajStatistiku_PrijeDatumOd_PreskaceSe`, `IzracunajStatistiku_PoslijeDatumDo_PreskaceSe`, `IzracunajStatistiku_TerminNull_NeDodajeUZaraduPoSportu`, `IzracunajStatistiku_TerenNull_NeDodajeUZaraduPoSportu`, `IzracunajStatistiku_DvijeVazeceIstiSportDrugaSkuplja_SabiraZaradu` |
+| **Branch (Decision) coverage** | `Da` | `/` | `IzracunajStatistiku_PraznaLista_VracaPraznuStatistiku`, `IzracunajStatistiku_VazecaNaCekanju_BrojiNaCekanju`, `IzracunajStatistiku_VazecaSaPopustom_BrojiPopust`, `IzracunajStatistiku_PrijeDatumOd_PreskaceSe`, `IzracunajStatistiku_PoslijeDatumDo_PreskaceSe`, `IzracunajStatistiku_DvijeVazeceDrugaJeftinija_ZadrzavaPrvuNajskuplju`, `IzracunajStatistiku_TerminNull_NeDodajeUZaraduPoSportu`, `IzracunajStatistiku_TerenNull_NeDodajeUZaraduPoSportu`, `IzracunajStatistiku_DvijeVazeceIstiSportDrugaSkuplja_SabiraZaradu` |
+| **Condition coverage** | `Da` | `/` | `IzracunajStatistiku_JednaVazecaIzvrsenaBezPopusta_RacunaStatistiku`, `IzracunajStatistiku_PrijeDatumOd_PreskaceSe`, `IzracunajStatistiku_PoslijeDatumDo_PreskaceSe`, `IzracunajStatistiku_TerminNull_NeDodajeUZaraduPoSportu`, `IzracunajStatistiku_TerenNull_NeDodajeUZaraduPoSportu` |
+| **MCDC coverage** | `Da` | `/` | `IzracunajStatistiku_JednaVazecaIzvrsenaBezPopusta_RacunaStatistiku`, `IzracunajStatistiku_PrijeDatumOd_PreskaceSe`, `IzracunajStatistiku_PoslijeDatumDo_PreskaceSe`, `IzracunajStatistiku_TerminNull_NeDodajeUZaraduPoSportu`, `IzracunajStatistiku_TerenNull_NeDodajeUZaraduPoSportu` |
+| **Loop coverage** | `Da` | `/` | `IzracunajStatistiku_PraznaLista_VracaPraznuStatistiku`, `IzracunajStatistiku_JednaVazecaIzvrsenaBezPopusta_RacunaStatistiku`, `IzracunajStatistiku_PrvaPrijeDatumOdDrugaVazeca_PreskacePrvu`, `IzracunajStatistiku_PrvaPoslijeDatumDoDrugaVazeca_PreskacePrvu`, `IzracunajStatistiku_DvijeVazeceIstiSportDrugaSkuplja_SabiraZaradu` |
+| **Data flow coverage** | `Da` | `/` | `IzracunajStatistiku_PraznaLista_VracaPraznuStatistiku`, `IzracunajStatistiku_DvijeVazeceDrugaJeftinija_ZadrzavaPrvuNajskuplju`, `IzracunajStatistiku_DvijeVazeceIstiSportDrugaSkuplja_SabiraZaradu`, `IzracunajStatistiku_DvijeVazeceRazlicitiSportoviDrugaSkuplja_AzuriraNajskuplju` |
+| **Path coverage** | `Da` | `Pokrivene sve izvodljive putanje P1–P14; P15 je teorijski nedostižna jer UkupnoRezervacija > 0 znači da lista nije prazna` | `Svi testovi TC-01 do TC-14` |
 
 ### 2.2. Dizajnirani testni slučajevi (Pregled)
-
 | ID testa | Naziv unit test metode u kodu | Ulazni parametri | Očekivani izlaz / ponašanje | Koju granu / putanju pokriva (čvorovi sa CFG-a) |
 | :--- | :--- | :--- | :--- | :--- |
-| **TC-01** | `NazivTesta_1` | `[ulaz]` | `[izlaz]` | `[npr. 1 -> 2 -> 4 -> 8]` |
-| **TC-02** | `NazivTesta_2` | `[ulaz]` | `[izlaz]` | `[npr. 1 -> 2 -> 3 -> 5 -> 8]` |
-| **TC-03** | `[...]` | `[...]` | `[...]` | `[...]` |
+| **TC-01** | `IzracunajStatistiku_NullLista_BacaArgumentNullException` | `null`, `2026-06-01`, `2026-06-30` | Baca `ArgumentNullException` | `P1` (`1 -> 2 -> 3 -> 28`) |
+| **TC-02** | `IzracunajStatistiku_PraznaLista_VracaPraznuStatistiku` | `[]`, `2026-06-01`, `2026-06-30` | `UkupnoRezervacija = 0`, ostala polja `0` / prazan rječnik | `P2` (`1 -> 2 -> 4 -> 5 -> 16 -> 17 -> 28`) |
+| **TC-03** | `IzracunajStatistiku_JednaVazecaIzvrsenaBezPopusta_RacunaStatistiku` | 1 rez. (`2026-06-10`, `50.0`, `IZVRSENA`, popust `false`, `FUDBAL`) | Ukupno=`1`, Zarada=`50.0`, Prosjek=`50.0`, Max=`50.0`, Izvršenih=`1`, NaČekanju=`0`, SaPopustom=`0`, `{FUDBAL: 50.0}` | `P3` (`1 -> 2 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10 -> 12 -> 14 -> 15 -> 5 -> 16 -> 18 -> 19 -> 20 -> 21 -> 22 -> 23 -> 24 -> 26 -> 19 -> 27 -> 28`) |
+| **TC-04** | `IzracunajStatistiku_VazecaNaCekanju_BrojiNaCekanju` | 1 rez. (`2026-06-10`, `40.0`, `CEKANJE`, popust `false`, `FUDBAL`) | Izvršenih=`0`, NaČekanju=`1`, SaPopustom=`0` | `P4` (`1 -> 2 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 11 -> 12 -> 14 -> 15 -> 5 -> 16 -> 18 -> 19 -> 20 -> 21 -> 22 -> 23 -> 24 -> 26 -> 19 -> 27 -> 28`) |
+| **TC-05** | `IzracunajStatistiku_VazecaSaPopustom_BrojiPopust` | 1 rez. (`2026-06-10`, `30.0`, `IZVRSENA`, popust `true`, `FUDBAL`) | Izvršenih=`1`, SaPopustom=`1`, Zarada=`30.0` | `P5` (`1 -> 2 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10 -> 12 -> 13 -> 14 -> 15 -> 5 -> 16 -> 18 -> 19 -> 20 -> 21 -> 22 -> 23 -> 24 -> 26 -> 19 -> 27 -> 28`) |
+| **TC-06** | `IzracunajStatistiku_PrijeDatumOd_PreskaceSe` | 1 rez. (`datumOd - 1` i `-7` dana, `50.0`) | `UkupnoRezervacija = 0` | `P6` (`1 -> 2 -> 4 -> 5 -> 6 -> 5 -> 16 -> 17 -> 28`) |
+| **TC-07** | `IzracunajStatistiku_PoslijeDatumDo_PreskaceSe` | 1 rez. (`datumDo + 1` i `+7` dana, `50.0`) | `UkupnoRezervacija = 0` | `P7` (`1 -> 2 -> 4 -> 5 -> 6 -> 7 -> 5 -> 16 -> 17 -> 28`) |
+| **TC-08** | `IzracunajStatistiku_DvijeVazeceDrugaJeftinija_ZadrzavaPrvuNajskuplju` | 2 rez. (`FUDBAL` `60.0`, `TENIS` `40.0`) | Ukupno=`2`, Zarada=`100.0`, Prosjek=`50.0`, Max=`60.0`, `{FUDBAL: 60.0, TENIS: 40.0}` | `P8` (`1 -> 2 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10 -> 12 -> 14 -> 15 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10 -> 12 -> 14 -> 5 -> 16 -> 18 -> 19 -> 20 -> 21 -> 22 -> 23 -> 24 -> 26 -> 19 -> 20 -> 21 -> 22 -> 23 -> 24 -> 26 -> 19 -> 27 -> 28`) |
+| **TC-09** | `IzracunajStatistiku_PrvaPrijeDatumOdDrugaVazeca_PreskacePrvu` | 1. rez. (`datumOd - 2` dana, `100.0`), 2. rez. (`2026-06-12`, `55.0`, `KOSARKA`) | Ukupno=`1`, Zarada=`55.0`, `{KOSARKA: 55.0}` | `P9` (`1 -> 2 -> 4 -> 5 -> 6 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10 -> 12 -> 14 -> 15 -> 5 -> 16 -> 18 -> 19 -> 20 -> 19 -> 20 -> 21 -> 22 -> 23 -> 24 -> 26 -> 19 -> 27 -> 28`) |
+| **TC-10** | `IzracunajStatistiku_PrvaPoslijeDatumDoDrugaVazeca_PreskacePrvu` | 1. rez. (`datumDo + 2` dana, `100.0`), 2. rez. (`2026-06-12`, `45.0`, `PADEL`) | Ukupno=`1`, Zarada=`45.0`, `{PADEL: 45.0}` | `P10` (`1 -> 2 -> 4 -> 5 -> 6 -> 7 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10 -> 12 -> 14 -> 15 -> 5 -> 16 -> 18 -> 19 -> 20 -> 21 -> 19 -> 20 -> 21 -> 22 -> 23 -> 24 -> 26 -> 19 -> 27 -> 28`) |
+| **TC-11** | `IzracunajStatistiku_TerminNull_NeDodajeUZaraduPoSportu` | 1 rez. (`2026-06-10`, `50.0`, `Termin = null`) | Ukupno=`1`, Zarada=`50.0`, `ZaradaPoSportu` prazan | `P11` (`1 -> 2 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10 -> 12 -> 14 -> 15 -> 5 -> 16 -> 18 -> 19 -> 20 -> 21 -> 22 -> 19 -> 27 -> 28`) |
+| **TC-12** | `IzracunajStatistiku_TerenNull_NeDodajeUZaraduPoSportu` | 1 rez. (`2026-06-10`, `50.0`, `Termin.Teren = null`) | Ukupno=`1`, Zarada=`50.0`, `ZaradaPoSportu` prazan | `P12` (`1 -> 2 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10 -> 12 -> 14 -> 15 -> 5 -> 16 -> 18 -> 19 -> 20 -> 21 -> 22 -> 23 -> 19 -> 27 -> 28`) |
+| **TC-13** | `IzracunajStatistiku_DvijeVazeceIstiSportDrugaSkuplja_SabiraZaradu` | 2 rez. (`FUDBAL`: `40.0`/`80.0` i `33.33`/`66.67`) | Ukupno=`2`, Zarada=`120.0`/`100.0`, Max=`80.0`/`66.67`, Prosjek=`60.0`/`50.0`, `{FUDBAL: 120.0 / 100.0}` | `P13` (`1 -> 2 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10 -> 12 -> 14 -> 15 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10 -> 12 -> 14 -> 15 -> 5 -> 16 -> 18 -> 19 -> 20 -> 21 -> 22 -> 23 -> 24 -> 26 -> 19 -> 20 -> 21 -> 22 -> 23 -> 24 -> 25 -> 19 -> 27 -> 28`) |
+| **TC-14** | `IzracunajStatistiku_DvijeVazeceRazlicitiSportoviDrugaSkuplja_AzuriraNajskuplju` | 2 rez. (`FUDBAL` `30.0`, `TENIS` `70.0`) | Ukupno=`2`, Zarada=`100.0`, Prosjek=`50.0`, Max=`70.0`, `{FUDBAL: 30.0, TENIS: 70.0}` | `P14` (`1 -> 2 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10 -> 12 -> 14 -> 15 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10 -> 12 -> 14 -> 15 -> 5 -> 16 -> 18 -> 19 -> 20 -> 21 -> 22 -> 23 -> 24 -> 26 -> 19 -> 20 -> 21 -> 22 -> 23 -> 24 -> 26 -> 19 -> 27 -> 28`) |
 
 ### 2.3. Dokaz izvršavanja i pokrivenosti
  **Screenshot Test Runner-a i Code Coverage alata:**
-  `(slika)`
+![Test Runner](dodatak_izvjestaju/Ajdin_Sirćo/TestRunner.png)
+![Code Coverage](dodatak_izvjestaju/Ajdin_Sirćo/CodeCoverage.png)
 
 ---
 
