@@ -285,6 +285,80 @@ namespace ESportskiCentar.Helpers
             return statistika;
         }
 
+        // REFAKTORISANA VERZIJA - male metode sa jednom odgovornošću
+        private const int BrojDecimalaProsjeka = 2;
+
+        public static StatistikaIzvjestaja IzracunajStatistikuRefaktorisano(
+            List<Rezervacija> rezervacije, DateTime datumOd, DateTime datumDo)
+        {
+            ArgumentNullException.ThrowIfNull(rezervacije);
+
+            var statistika = new StatistikaIzvjestaja();
+            var zaradaSport = new double[BrojSportova];
+            var imaSport = new bool[BrojSportova];
+            DateTime pocetak = datumOd.Date;
+            DateTime kraj = datumDo.Date;
+
+            foreach (var r in rezervacije)
+            {
+                if (!JeUOpsegu(r, pocetak, kraj))
+                    continue;
+
+                DodajUUkupno(statistika, r);
+                DodajZaraduZaSport(zaradaSport, imaSport, r);
+            }
+
+            ZavrsiStatistiku(statistika, zaradaSport, imaSport);
+            return statistika;
+        }
+
+        private static bool JeUOpsegu(Rezervacija r, DateTime pocetak, DateTime kraj)
+        {
+            DateTime datum = r.vrijemeRezervacije.Date;
+            return datum >= pocetak && datum <= kraj;
+        }
+
+        private static void DodajUUkupno(StatistikaIzvjestaja statistika, Rezervacija r)
+        {
+            double cijena = r.konacnaCijena;
+            statistika.UkupnoRezervacija++;
+            statistika.UkupnaZarada += cijena;
+
+            if (r.status == Status.IZVRSENA)
+                statistika.Izvrsenih++;
+            else
+                statistika.NaCekanju++;
+
+            if (r.primjenjenPopust)
+                statistika.SaPopustom++;
+
+            if (statistika.UkupnoRezervacija == 1 || cijena > statistika.NajskupljaCijena)
+                statistika.NajskupljaCijena = cijena;
+        }
+
+        private static void DodajZaraduZaSport(double[] zaradaSport, bool[] imaSport, Rezervacija r)
+        {
+            Teren? teren = r.Termin?.Teren;
+            if (teren == null)
+                return;
+
+            int idx = (int)teren.sport;
+            if ((uint)idx >= (uint)BrojSportova)
+                return;
+
+            zaradaSport[idx] += r.konacnaCijena;
+            imaSport[idx] = true;
+        }
+
+        private static void ZavrsiStatistiku(StatistikaIzvjestaja statistika, double[] zaradaSport, bool[] imaSport)
+        {
+            if (statistika.UkupnoRezervacija == 0)
+                return;
+
+            statistika.ProsjecnaCijena = Math.Round(
+                statistika.UkupnaZarada / statistika.UkupnoRezervacija, BrojDecimalaProsjeka);
+            statistika.ZaradaPoSportu = KreirajRjecnik(zaradaSport, imaSport);
+        }
         private static Dictionary<string, double> KreirajRjecnik(double[] zaradaSport, bool[] imaSport)
         {
             var rjecnik = new Dictionary<string, double>();

@@ -44,7 +44,7 @@ namespace ESportskiCentar.Controllers
                             r.vrijemeRezervacije.Date <= datumDo.Date)
                 .ToListAsync();
             //Projekat 2: obračun je izdvojen u IzvjestajStatistika
-            var statistika = IzvjestajStatistika.IzracunajStatistiku(rezervacije,datumOd,datumDo);
+            var statistika = IzvjestajStatistika.IzracunajStatistikuRefaktorisano(rezervacije, datumOd, datumDo);
             // POPRAVKA: Sve se automatski popunjava.
             var izvjestaj = new Izvjestaj
             {
