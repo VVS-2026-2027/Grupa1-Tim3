@@ -123,25 +123,16 @@ namespace ESportskiCentar.Controllers
                 return View(rezervacija);
             }
 
-            double cijena = termin.cijena;
-            bool imaPopust = false;
+            var vremenaRezervacija = await _context.Rezervacije
+     .Where(r => r.korisnikID == korisnikId)
+     .Select(r => r.vrijemeRezervacije)
+     .ToListAsync();
+            var sviPopusti = await _context.Popusti.ToListAsync();
 
-            int brojRezervacija = await _context.Rezervacije
-                .CountAsync(r =>
-                    r.korisnikID == korisnikId &&
-                    r.vrijemeRezervacije.Month == VrijemeHelper.SadaLokalno().Month &&
-                    r.vrijemeRezervacije.Year == VrijemeHelper.SadaLokalno().Year);
+            double cijena = CijenaRezervacije.IzracunajKonacnuCijenu(
+                termin.cijena, vremenaRezervacija, sviPopusti, VrijemeHelper.SadaLokalno());
+            bool imaPopust = cijena < termin.cijena;
 
-            var popust = await _context.Popusti
-                .Where(p => brojRezervacija >= p.potrebanBrojRezervacija)
-                .OrderByDescending(p => p.procenat)
-                .FirstOrDefaultAsync();
-
-            if (popust != null)
-            {
-                cijena = cijena - (cijena * popust.procenat / 100);
-                imaPopust = true;
-            }
 
             rezervacija.korisnikID = korisnikId;
             rezervacija.status = Status.CEKANJE;
@@ -170,7 +161,7 @@ namespace ESportskiCentar.Controllers
         <p><strong>Datum i vrijeme:</strong> {termin.datum:dd.MM.yyyy. HH:mm}</p>
         <p><strong>Cijena:</strong> {termin.cijena} KM</p>
 {(imaPopust// ternarni op
-        ? $"<p><strong>Popust:</strong> {popust.procenat}%</p><p><strong>Cijena sa popustom:</strong> {rezervacija.konacnaCijena} KM</p>"
+                ? $"<p><strong>Cijena sa popustom:</strong> {rezervacija.konacnaCijena} KM</p>"
         : "")}
         "
                     );
