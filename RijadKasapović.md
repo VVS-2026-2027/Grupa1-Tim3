@@ -115,7 +115,9 @@ Originalni obračun cijene u `RezervacijaController.Create()` imao je ciklomatsk
 ### 3.2. Diskusija (Performanse vs. Kvalitet koda)
 
 **Git commit hash sa implementiranim promjenama:** `[65b5de3]`
+
 **Kratka analiza (maksimalno 4 rečenice):** `[Vrijeme se smanjilo sa 19.642 μs na 1.321 μs, a najveći dobitak je dao prekid petlje jer se ne pregledaju sve rezervacije. Memorija je ostala ~0 B u svim verzijama jer metoda radi samo sa brojevima i datumima i ne pravi nove objekte. McCabe je ostao 9 nakon prve dvije tehnike, a nakon treće je porastao na 12 zbog dodatne petlje i dva if-a. Zbog dužeg i složenijeg koda MI je pao sa 59 na 53.]`
+
 ---
 
 ## 4. Refaktoring
