@@ -29,9 +29,10 @@ Originalni obračun cijene u `RezervacijaController.Create()` imao je ciklomatsk
 ### 1.2. Kontrolni graf i IDE Code Metrics
 
 - **Rukom nacrtan kontrolni graf (CFG):**
-  ![Kontrolni graf](dodatak_izvjestaju/Rijad_Prezime/KontrolniGraf.jpg)
+  ![Kontrolni graf](dodatak_izvjestaju/Rijad_Kasapović/KontrolniGraf1.jpg)
+    ![Kontrolni graf](dodatak_izvjestaju/Rijad_Kasapović/KontrolniGraf2.jpg)
 - **Screenshot IDE Code Metrics alata:**
-  ![Code Metrics](dodatak_izvjestaju/Rijad_Prezime/CodeMetrics.png)
+  ![Code Metrics](dodatak_izvjestaju/Rijad_Kasapović/CodeMetrics.png)
 - **Raspisane putanje u kontrolom grafu:**
   | Putanja | Opis | Redoslijed čvorova |
   | :--- | :--- | :--- |
@@ -93,9 +94,9 @@ Originalni obračun cijene u `RezervacijaController.Create()` imao je ciklomatsk
 
 **Screenshot Test Runner-a i Code Coverage alata:**
 
-![Test Runner](dodatak_izvjestaju/Rijad_Prezime/TestRunner.png)
+![Test Runner](dodatak_izvjestaju/Rijad_Kasapović/TestRunner.png)
 
-![Code Coverage](dodatak_izvjestaju/Rijad_Prezime/CodeCoverage.png)
+![Code Coverage](dodatak_izvjestaju/Rijad_Kasapović/CodeCoverage.png)
 
 ---
 
