@@ -90,5 +90,47 @@ namespace ESportskiCentar.Helpers
             double cijena = osnovnaCijena - osnovnaCijena * najveciProcenat / 100;
             return Math.Round(cijena, 2);
         }
+
+        // ===== Tehnika 3: Prekid petlje čim je rezultat poznat (break) =====
+        public static double IzracunajKonacnuCijenu3(double osnovnaCijena, List<DateTime> prethodneRezervacije, List<Popust> popusti, DateTime sada)
+        {
+            if (osnovnaCijena < 0)
+                throw new ArgumentException("Cijena ne može biti negativna.");
+
+            DateTime pocetakMjeseca = new DateTime(sada.Year, sada.Month, 1);
+            DateTime pocetakSljedecegMjeseca = pocetakMjeseca.AddMonths(1);
+
+            // najveći prag koji uopšte postoji - više rezervacija od toga ne treba brojati
+            int najveciPrag = 0;
+            foreach (var popust in popusti)
+            {
+                if (popust.potrebanBrojRezervacija > najveciPrag)
+                    najveciPrag = popust.potrebanBrojRezervacija;
+            }
+
+            int brojRezervacija = 0;
+            foreach (var vrijeme in prethodneRezervacije)
+            {
+                if (vrijeme >= pocetakMjeseca && vrijeme < pocetakSljedecegMjeseca)
+                {
+                    brojRezervacija++;
+                    if (brojRezervacija >= najveciPrag)
+                        break;
+                }
+            }
+
+            double najveciProcenat = 0;
+            foreach (var popust in popusti)
+            {
+                if (brojRezervacija >= popust.potrebanBrojRezervacija && popust.procenat > najveciProcenat)
+                    najveciProcenat = popust.procenat;
+            }
+
+            if (najveciProcenat > 100)
+                najveciProcenat = 100;
+
+            double cijena = osnovnaCijena - osnovnaCijena * najveciProcenat / 100;
+            return Math.Round(cijena, 2);
+        }
     }
 }

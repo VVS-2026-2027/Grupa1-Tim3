@@ -64,5 +64,7 @@ namespace ESportskiCentar.Tests
 
         [TestMethod]
         public void Mjerenje_2_RedukcijaJacineOperacija() => Izmjeri("Tuning 2", CijenaRezervacije.IzracunajKonacnuCijenu2);
+        [TestMethod]
+        public void Mjerenje_3_PrekidPetlje() => Izmjeri("Tuning 3", CijenaRezervacije.IzracunajKonacnuCijenu3);
     }
 }
