@@ -30,7 +30,7 @@ Originalni obračun cijene u `RezervacijaController.Create()` imao je ciklomatsk
 
 - **Rukom nacrtan kontrolni graf (CFG):**
   ![Kontrolni graf](dodatak_izvjestaju/Rijad_Kasapović/KontrolniGraf1.jpg)
-    ![Kontrolni graf](dodatak_izvjestaju/Rijad_Kasapović/KontrolniGraf2.jpg)
+  ![Kontrolni graf](dodatak_izvjestaju/Rijad_Kasapović/KontrolniGraf2.jpg)
 - **Screenshot IDE Code Metrics alata:**
   ![Code Metrics](dodatak_izvjestaju/Rijad_Kasapović/CodeMetrics.png)
 - **Raspisane putanje u kontrolom grafu:**
