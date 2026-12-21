@@ -145,7 +145,7 @@ Originalni obračun cijene u `RezervacijaController.Create()` imao je ciklomatsk
 
 **Screenshot finalnog stanja Code Metrics alata:**
 
-![Final Code Metrics](dodatak_izvjestaju/Rijad_Kasapovic/FinalCodeMetrics.png)
+![Final Code Metrics](dodatak_izvjestaju/Rijad_Kasapović/FinalCodeMetrics.png)
 
 ### 4.3. Zaključak o refaktoringu
 
