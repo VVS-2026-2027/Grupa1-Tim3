@@ -172,25 +172,24 @@ namespace ESportskiCentar.Tests
             Assert.AreEqual(30.0, rezultat, 0.0001);  // 29.997 -> 30.00
         }
 
-        // ---------------- REGRESIJA ZA CODE TUNING / REFAKTORING ----------------
+        // regresija za code tuning - refactoring
 
-        // Sve verzije metode (tuning 1-3 i refaktoring 4) moraju vratiti isti rezultat kao originalna metoda
-        //[TestMethod]
-        //public void SveVerzije_DajuIstiRezultatKaoOriginal()
-        //{
-        //    var rezervacije = new List<DateTime>
-        //    {
-        //        new DateTime(2026, 12, 1), new DateTime(2026, 12, 5), new DateTime(2026, 11, 5),
-        //        new DateTime(2025, 12, 5), new DateTime(2026, 12, 9)
-        //    };
-        //    var popusti = Popusti((1, 5), (2, 10), (3, 15), (10, 50));
+        [TestMethod]
+        public void SveVerzije_DajuIstiRezultatKaoOriginal()
+        {
+            var rezervacije = new List<DateTime>
+            {
+                new DateTime(2026, 12, 1), new DateTime(2026, 12, 5), new DateTime(2026, 11, 5),
+                new DateTime(2025, 12, 5), new DateTime(2026, 12, 9)
+            };
+            var popusti = Popusti((1, 5), (2, 10), (3, 15), (10, 50));
 
-        //    double original = CijenaRezervacije.IzracunajKonacnuCijenu(80, rezervacije, popusti, Sada);
+            double original = CijenaRezervacije.IzracunajKonacnuCijenu(80, rezervacije, popusti, Sada);
 
-        //    Assert.AreEqual(original, CijenaRezervacije.IzracunajKonacnuCijenu1(80, rezervacije, popusti, Sada), 0.001);
-        //    Assert.AreEqual(original, CijenaRezervacije.IzracunajKonacnuCijenu2(80, rezervacije, popusti, Sada), 0.001);
-        //    Assert.AreEqual(original, CijenaRezervacije.IzracunajKonacnuCijenu3(80, rezervacije, popusti, Sada), 0.001);
-        //    Assert.AreEqual(original, CijenaRezervacije.IzracunajKonacnuCijenu4(80, rezervacije, popusti, Sada), 0.001);
-        //}
+            Assert.AreEqual(original, CijenaRezervacije.IzracunajKonacnuCijenu1(80, rezervacije, popusti, Sada), 0.001);
+            Assert.AreEqual(original, CijenaRezervacije.IzracunajKonacnuCijenu2(80, rezervacije, popusti, Sada), 0.001);
+            Assert.AreEqual(original, CijenaRezervacije.IzracunajKonacnuCijenu3(80, rezervacije, popusti, Sada), 0.001);
+            Assert.AreEqual(original, CijenaRezervacije.IzracunajKonacnuCijenu4(80, rezervacije, popusti, Sada), 0.001);
+        }
     }
 }

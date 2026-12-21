@@ -129,8 +129,8 @@ namespace ESportskiCentar.Controllers
      .ToListAsync();
             var sviPopusti = await _context.Popusti.ToListAsync();
 
-            double cijena = CijenaRezervacije.IzracunajKonacnuCijenu(
-                termin.cijena, vremenaRezervacija, sviPopusti, VrijemeHelper.SadaLokalno());
+            double cijena = CijenaRezervacije.IzracunajKonacnuCijenu4(
+    termin.cijena, vremenaRezervacija, sviPopusti, VrijemeHelper.SadaLokalno());
             bool imaPopust = cijena < termin.cijena;
 
 
