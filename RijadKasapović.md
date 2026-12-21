@@ -126,11 +126,11 @@ Originalni obračun cijene u `RezervacijaController.Create()` imao je ciklomatsk
 
 | Redni br. | Naziv refaktoring tehnike | Stavka iz checkliste (Predavanje 8-1) | Kratki opis promjene u kodu |
 | :---: | :--- | :--- | :--- |
-| **1.** | Extract a routine | Routine Level Refactorings - Extract a routine | Metoda podijeljena na 6 manjih privatnih metoda (`ProvjeriOsnovnuCijenu`, `NajveciPotrebanBroj`, `BrojRezervacijaUMjesecu`, `JeUMjesecu`, `NajveciDostupniProcenat`, `PrimijeniPopust`). |
-| **2.** | Replace a magic number with a named constant | Data Level Refactorings - Replace a magic number with a named constant | Brojevi 100 i 2 zamijenjeni konstantama `MaksimalniProcenat` i `BrojDecimala`. |
-| **3.** | Move a complex boolean expression into a well-named boolean function | Statement Level Refactorings - Move a complex boolean expression into a well-named boolean function | Uslov `vrijeme >= pocetak && vrijeme < kraj` premješten u metodu `JeUMjesecu()`. |
-| **4.** | Substitute a simple algorithm for a complex algorithm | Routine Level Refactorings - Substitute a simple algorithm for a complex algorithm | if-ovi za traženje maksimuma i ograničenje na 100% zamijenjeni sa `Math.Max` i `Math.Min`. |
-| **5.** | Use break or return instead of a loop control variable | Statement Level Refactorings - Use break or return instead of a loop control variable | U `BrojRezervacijaUMjesecu` se koristi `continue` i `return` čim je rezultat poznat, umjesto ugniježđenog if-a sa `break`. |
+| **1.** | Extract a routine | Refaktoring na nivou metode - Izdvojiti metodu | Metoda podijeljena na 6 manjih privatnih metoda (`ProvjeriOsnovnuCijenu`, `NajveciPotrebanBroj`, `BrojRezervacijaUMjesecu`, `JeUMjesecu`, `NajveciDostupniProcenat`, `PrimijeniPopust`). |
+| **2.** | Replace a magic number with a named constant | Refaktoring na nivou podataka - Zamijeniti magične brojeve imenovanom konstantom | Brojevi 100 i 2 zamijenjeni konstantama `MaksimalniProcenat` i `BrojDecimala`. |
+| **3.** | Move a complex boolean expression into a well-named boolean function | Refaktoring na nivou iskaza - Pomjeriti kompleksni logički izraz u dobro imenovanu logičku funkciju | Uslov `vrijeme >= pocetak && vrijeme < kraj` premješten u metodu `JeUMjesecu()`. |
+| **4.** | Substitute a simple algorithm for a complex algorithm | Refaktoring na nivou metode - Zamijeniti složeni algoritam jednostavnijim | if-ovi za traženje maksimuma i ograničenje na 100% zamijenjeni sa `Math.Max` i `Math.Min`. |
+| **5.** | Use break or return instead of a loop control variable | Refaktoring na nivou iskaza - Koristiti break ili return umjesto kontrolne varijable petlje | U `BrojRezervacijaUMjesecu` se koristi `continue` i `return` čim je rezultat poznat, umjesto ugniježđenog if-a sa `break`. |
 
 ### 4.2. Poređenje metrika (Poslije tuninga vs. Poslije refaktoringa)
 
